@@ -329,6 +329,9 @@ const price=(id,p=cur)=>+(prices[id]?.[si(p)]??DEF[id]?.[si(p)]??0);
 const NOX={};function noExtIds(k){if(NOX[k])return NOX[k];const o=new Set();if(TPL[k]?.h==='복도'){const sv=cur;try{cur={rooms:defRooms(k)};for(const r of cur.rooms)if(EXT_T[r.type]&&!cur.rooms.some(b=>b.type==='balcony'&&b.name!=='다용도실'&&adjInfo(b)?.o===r))o.add(r.id)}finally{cur=sv}}(TPL[k]?.nx||[]).forEach(i=>o.add(i));return NOX[k]=o}
 const canChk=(r,p=cur)=>!!RI[r.type]&&(p.plan||!noExtIds(p.tpl).has(r.id));
 const isOn=(r,p=cur)=>!!(p.chk?.[r.id]&&canChk(r,p));
+// 체크 목록 순서(Victoria 2026-12-27): 현관 → 욕실(공용 먼저, 안방 욕실) → 주방 → 확장(작은방 번호순 → 거실 → 안방) → 기타
+function roomOrd(r){const n=r.name||'',t=r.type;if(t==='entry')return 0;if(t==='bath')return /안방/.test(n)?2:1;if(t==='kitchen')return 3;
+ if(t==='room'||t==='living'){if(/작은방|알파/.test(n)){const m=n.match(/\d+/);return 10+(/알파/.test(n)?9:(m?+m[0]:0))}if(t==='living')return 30;if(/안방/.test(n))return 31;return 32}return 50}
 function lines(p=cur){const L=[];for(const r of p.rooms)if(isOn(r,p))L.push([`${r.name} ${RI[r.type].n}`,price(RI[r.type].id,p)]);for(const w of WH)if(p.whole?.[w.id])L.push([w.n,price(w.id,p)]);return L}
 const invOf=(p=cur)=>{const a=+p.price||0;return a?a-(+p.jeon||0):0};
 const total=(p=cur)=>lines(p).reduce((a,l)=>a+l[1],0);
@@ -421,7 +424,7 @@ function renderPanel(){
  $('#pre').innerHTML=PRE.map((p,i)=>`<button data-pre="${i}" class="${preOn(i)?'on':''}" aria-pressed="${preOn(i)}">${esc(p[0])}</button>`).join('');
  const whL=w=>`<label class="ck"><input type="checkbox" data-w="${w.id}"${cur.whole[w.id]?' checked':''}><span>${esc(w.n)}${w.s?`<small>${esc(w.s)}</small>`:''}</span><b>${esc(man(price(w.id)))}</b></label>`;
  $('#whole').innerHTML=WH.filter(w=>!PLANW.includes(w.id)).map(w=>`<label class="ck"><input type="checkbox" data-w="${w.id}"${cur.whole[w.id]?' checked':''}><span>${esc(w.n)}${w.s?`<small>${esc(w.s)}</small>`:''}</span><b>${esc(man(price(w.id)))}</b></label>`).join('');
- const rs=cur.rooms.filter(r=>canChk(r));
+ const rs=cur.rooms.filter(r=>canChk(r)).map((r,i)=>[r,i]).sort((p,q)=>roomOrd(p[0])-roomOrd(q[0])||p[1]-q[1]).map(x=>x[0]);
  $('#roomList').innerHTML=WH.filter(w=>PLANW.includes(w.id)).map(whL).join('')+rs.map(r=>`<label class="ck"><input type="checkbox" data-rc="${esc(r.id)}"${isOn(r)?' checked':''}><span>${esc(r.name)}<small>${esc(RI[r.type].n)}</small></span><b>${esc(man(price(RI[r.type].id)))}</b></label>`).join('');
  $('#tot').textContent=man(total());$('#mtot').textContent=man(total());
  const iv=invOf();$('#inv').innerHTML=cur.price?`<div class="ir"><span>투자금 <small>매매 ${esc(eok(cur.price))}${cur.jeon?` − 전세 ${esc(eok(cur.jeon))}`:''}</small></span><b>${esc(man(iv))}</b></div><div class="ir big"><span>총 투자금 <small>투자금+수리비</small></span><b>${esc(man(iv+total()))}</b></div>`:'';
