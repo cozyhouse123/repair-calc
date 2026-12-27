@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>집 수리수리 마수리</title>
+<meta name="claude:search" content="임장용 아파트 수리비 어림 계산기. 59㎡·84㎡ 판상형과 타워형 평면도에서 욕실, 주방, 현관, 확장할 공간을 눌러 체크하고, 도배·장판·샷시 같은 집 전체 공사를 고르면 20평대·30평대 기준 만원 단위 수리비가 바로 나온다. 집을 여러 채 저장해 비교할 수 있다. 인테리어 견적 체크리스트.">
+<link rel="stylesheet" href="fonts/pretendardvariable-dynamic-subset.css">
+<style>
+:root{color-scheme:light;--bg:light-dark(#f6f3ee,#15181b);--card:light-dark(#ffffff,#1f2428);--ink:light-dark(#1a1817,#ece8e2);--mut:light-dark(#6b645d,#a39d96);--line:light-dark(#ddd5ca,#363c42);--teal:light-dark(#0d7680,#43b6c0);--cl:light-dark(#990f3d,#ec6a90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--teal);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:14px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:20px;margin:0 0 10px;font-weight:800}
+h3{font-size:14px;margin:16px 0 6px;color:var(--mut);font-weight:700}
+.fold{border-top:1px solid var(--line);margin-top:10px}.fold:last-of-type{border-bottom:1px solid var(--line)}
+.fold summary{display:flex;align-items:baseline;gap:8px;padding:14px 2px;cursor:pointer;list-style:none;font-weight:700;font-size:15px;min-height:44px;box-sizing:border-box}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary span{white-space:nowrap}.fold summary small{color:var(--mut);font-weight:500;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}@media(max-width:520px){.fold summary small{display:none}}
+.fold summary b{margin-left:auto;font-size:14px;color:#990f3d;white-space:nowrap}
+.fold summary::after{content:'▾';color:var(--mut);transition:transform .15s}.fold[open] summary::after{transform:rotate(180deg)}
+.fold>div{padding-bottom:6px}
+button,.btn,select,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:600;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--teal)}
+button:focus-visible,.btn:focus-within,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cl);outline-offset:1px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+header button,header select{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+header select option{color:#111}
+.hbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px;max-width:100%}
+input,textarea{font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:6px 8px;min-height:36px}
+input[type=number]{width:80px;text-align:right}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-block:14px}
+.info label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
+.info input,.info select{width:100%}.info .wide{grid-column:1/-1}.info .w2{grid-column:span 2}@media(max-width:900px){.info .w2{grid-column:1/-1}}
+.tabs{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:12px 0 4px}
+.tabs button{border:0;border-radius:8px 8px 0 0;background:none;font-size:16px;margin-bottom:-2px;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{border-bottom-color:var(--cl);color:var(--cl)}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tip{font-size:13px;color:var(--mut);margin:6px 0 0}
+.plan{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;user-select:none;color:#333}
+.plan svg,.plan img{display:block;width:100%;height:auto}
+.plan.drop{outline:3px dashed var(--cl);outline-offset:-6px}
+.rm{cursor:pointer}.rm .ov{fill:#990f3d;fill-opacity:0;transition:fill-opacity .15s}.rm:hover .ov{fill-opacity:.1}.rm.sel .ov{fill-opacity:.22}
+.pin{position:absolute;transform:translate(-50%,-50%);min-height:0;padding:4px 9px 4px 6px;border-radius:8px;gap:6px;line-height:1.15;font-size:13px;background:#fff;color:#1a1817;border:1.5px solid #9a948c;box-shadow:0 1px 4px rgba(0,0,0,.2);text-align:left}
+.pin .bx{flex:none;width:18px;height:18px;border:2px solid #6b645d;border-radius:4px;display:grid;place-items:center;font-size:13px;line-height:1;background:#fff;color:#fff}
+.pin span{display:flex;flex-direction:column}.pin small{font-size:11px;color:#6b645d;font-weight:600}
+.pin.on{background:#990f3d;border-color:#990f3d;color:#fff}.pin.on small{color:#fbd3df}.pin.on .bx{background:#fff;border-color:#fff;color:#990f3d}
+.pin.lbl{padding:2px 7px;font-size:12px;font-weight:600;background:rgba(255,255,255,.85);border-color:transparent;box-shadow:none;cursor:default}
+.wq{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:6px;padding:5px;background:rgba(255,255,255,.75);border-radius:12px;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.wq button{min-height:34px;padding:0 10px 0 7px;font-size:13px;font-weight:700;gap:6px;border-radius:8px;background:#fff;border:1.5px solid #9a948c;display:flex;align-items:center}
+.wq{flex-direction:column;align-items:center}.wqr{display:flex;gap:inherit;justify-content:center}.wq button.on{background:#990f3d;color:#fff;border-color:#990f3d}.wq button.on .bx{background:#fff;border-color:#fff;color:#990f3d}.wq .bx{width:16px;height:16px;border:2px solid #6b645d;background:#fff;color:#fff}
+.plan.move .wq{opacity:.4;pointer-events:none}
+.pin.lbl.nar{white-space:normal;width:min-content;text-align:center;word-break:keep-all;line-height:1.2}.pin.lbl.bal{cursor:pointer;border:1px dashed #8a847c}.pin.lbl.ext{background:#fff;color:#1a6b3c;border:1.5px solid #1a6b3c}
+.plan.move .pin{cursor:grab;touch-action:none;outline:2px dashed var(--cl)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.pre{display:flex;flex-wrap:wrap;gap:6px}
+.pre button{min-height:36px;font-size:14px;padding:0 10px}.pre button.on{background:#1a1817;color:#fff;border-color:#1a1817}
+.ck{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer;font-size:15px}
+.ck input{width:22px;height:22px;min-height:0;accent-color:#990f3d;margin:0}
+.ck b{font-variant-numeric:tabular-nums;font-weight:700;color:var(--mut)}
+.ck:has(input:checked){color:var(--cl);font-weight:700}.ck:has(input:checked) b{color:var(--cl)}
+.ck small{color:var(--mut);font-weight:400;font-size:12px;margin-left:4px}
+.tot{margin-top:16px;padding-top:14px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tot strong{font-size:clamp(30px,5vw,42px);line-height:1;font-weight:800;color:var(--cl);letter-spacing:-.02em}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+textarea{width:100%;min-height:64px;resize:vertical}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right}
+.muted{color:var(--mut);font-size:13px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--cl);color:#fff;padding:10px 16px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;z-index:9}
+#toast.show{opacity:1}
+.srch{position:relative}.alist{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);max-height:340px;overflow:auto;margin-top:4px}
+.alist button{display:flex;width:100%;justify-content:space-between;gap:10px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;text-align:left;font-weight:600;min-height:44px;white-space:normal}
+.alist button small{color:var(--mut);font-weight:400;font-size:13px;flex:none}.alist button.act,.alist button:hover{background:var(--bg)}.alist p{margin:0;padding:10px 12px;color:var(--mut);font-size:14px}
+.inv{font-size:14px;color:var(--mut);margin-top:6px;display:grid;gap:2px}.inv b{color:var(--ink);font-size:21px}
+button.pri{background:#990f3d;border-color:#990f3d;color:#fff}
+#mbar{display:none}
+@media(max-width:900px){#mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg)}#mbar b{font-size:20px;color:#ff9fbd}#toast{bottom:84px}#mbar button{background:#990f3d;border-color:#990f3d;color:#fff}body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}}
+#imgDlg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+#imgDlg .dlg{background:var(--card);border-radius:12px;padding:14px;max-width:560px;width:100%;max-height:92vh;overflow:auto}
+#imgDlg img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.cardW{position:relative}.cardW .card{padding-right:64px}.cDel{position:absolute;top:8px;right:8px;min-height:0!important;height:30px;padding:0 10px!important;font-size:12px;border-radius:7px;background:#fff;border:1px solid var(--line);color:var(--mut)}.cDel.arm{background:#990f3d;color:#fff;border-color:#990f3d}.star{min-height:0!important;height:36px;min-width:36px;padding:0 6px!important;font-size:22px;line-height:1;background:transparent;border:none;color:#b8b0a6;cursor:pointer}.star.on{color:#f2b01e}.star.sm{font-size:13px;height:30px;border:1px solid var(--line);border-radius:7px;color:var(--mut);margin-left:8px;padding:0 10px!important}.star.sm.on{background:#f2b01e;border-color:#f2b01e;color:#fff}.pWrap #propBtn{padding-right:14px}.pWrap #propBtn #propName{padding-right:34px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.star.hd{position:absolute;top:50%;right:30px;transform:translateY(-50%);height:32px;min-width:32px;color:rgba(255,255,255,.75);z-index:2}.star.hd.on{color:#ffd24a}.star,.star:hover,.star:focus,.star:active{background:transparent!important;box-shadow:none!important}.star.sm.on{background:#f2b01e!important}.star.sm{background:#fff!important}#mbar .star.mb{font-size:26px;height:40px;min-width:36px;color:rgba(255,255,255,.6)!important;border:none!important;background:transparent!important;padding:0!important}#mbar .star.mb.on{color:#ffd24a!important}.star.dk{font-size:14px;border:1px solid var(--line)!important;border-radius:8px;color:var(--mut);height:auto;padding:0 12px!important}.star.dk.on{color:#b07a00;border-color:#f2b01e!important}.hoRow{display:flex;gap:8px;align-items:stretch}.hoRow input{flex:1;min-width:0}.hoRow .star.dk{flex:none;white-space:nowrap;background:#fff!important}.cStar{position:absolute;top:6px;left:6px}.cardW .card{padding-left:44px}.card{display:grid;gap:4px;width:100%;text-align:left;white-space:normal;padding:12px 14px;margin-bottom:8px;min-height:0;border-radius:10px;font-weight:400}
+.card.cur{border:2px solid #990f3d}.card .cn{font-weight:800;font-size:17px}.card .cm{font-size:13px;color:var(--mut)}
+.card .cv{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.card .cv b{color:#990f3d;font-weight:800}
+.note{margin-top:10px;display:grid;gap:6px}.note label{font-size:13px;font-weight:700;color:var(--mut)}
+.note textarea{width:100%;box-sizing:border-box;min-height:72px;resize:vertical;font:inherit;font-size:15px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;line-height:1.45}
+.noteBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.noteBar button{min-height:36px;font-size:14px;padding:0 12px}
+#sumBox{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;background:#f6efe6;border-radius:10px;padding:10px;font-size:14px;white-space:pre-line}
+#sumBox b{color:#990f3d}.link{background:none;border:0;min-height:0;padding:0;font-size:12px;color:var(--mut);text-decoration:underline}
+.pick{display:grid;gap:8px}.prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.plbl{font-size:13px;color:var(--mut)}
+.seg button{min-height:36px;font-size:14px;padding:0 12px}
+.locFold{border:1px solid var(--line);border-radius:12px;background:#fff}
+.locFold>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.35}
+.locFold>summary::-webkit-details-marker{display:none}
+.locFold>summary em{font-style:normal;font-size:13px;font-weight:600;color:var(--cl);white-space:nowrap;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.locFold[open]>summary em{color:var(--mut)}
+.locFold #locSum small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+.locIn{padding:0 14px 14px}
+@media(max-width:600px){h1{font-size:20px}header .wrap{padding-block:10px;gap:8px}.hbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;width:100%;gap:6px}.hbar button,.hbar select{min-height:38px;padding:0 10px;font-size:14px}
+ .info{gap:8px;padding-block:10px}.tabs{margin-top:6px}.tools button,.tools .btn{min-height:36px;font-size:14px;padding:0 12px}}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.money .wide{grid-column:1/-1;font-size:12px;margin-top:-4px}.money input{text-align:right;width:100%}.wonBox{position:relative;display:block}
+.wonBox .u{display:none;position:absolute;right:7px;top:50%;transform:translateY(-50%);font-style:normal;font-size:11px;color:#a59d94;pointer-events:none}.wonBox input{padding-left:7px}.wonBox input::placeholder{font-size:13px}
+.wonBox input:focus,.wonBox input:placeholder-shown{padding-right:46px}.wonBox input:focus+.u,.wonBox input:placeholder-shown+.u{display:block}
+@media(max-width:600px){.seg button{padding:0 9px;font-size:13px;min-height:34px}.prow{gap:6px;flex-wrap:nowrap}.plbl{font-size:12px}}
+.pin.cmp small{display:none}
+.pin.tiny{word-break:keep-all;font-size:10px;padding:2px 4px 2px 3px;gap:3px;white-space:normal;text-align:left;line-height:1.1}.pin.tiny .bx{width:11px;height:11px;font-size:9px;border-width:1.5px}
+@media(max-width:600px){.info.locIn{grid-template-columns:repeat(12,minmax(0,1fr))}.locIn>.c3{grid-column:span 6}.locIn>.c2{grid-column:span 5}.locIn>.c4{grid-column:span 7}.locIn .plbl{display:none}
+ .locIn select{padding-left:8px;padding-right:22px;background-position:right 6px center}
+ .wq{padding:3px;gap:4px;border-radius:9px}.wq button{min-height:26px;font-size:11px;padding:0 7px 0 5px;gap:4px;border-radius:6px}.wq .bx{width:12px;height:12px;font-size:9px;border-width:1.5px}}
+.upW{display:flex;flex-direction:column;align-self:start;font-size:13px;gap:3px;line-height:1.5}.upW .upCap{visibility:hidden}.upW .btn{width:100%;justify-content:center;text-align:center;font-weight:400}
+.locIn select,.locIn input,.locIn .btn{height:46px;min-height:46px;box-sizing:border-box;font-size:16px}.locIn label{min-width:0}.locIn select{width:100%}
+.asof{font-size:11px;font-weight:400}
+.optBox{position:absolute;top:6px;right:6px;z-index:3;background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font-size:11px;display:grid;gap:3px;box-shadow:0 1px 4px rgba(0,0,0,.08)}.optBox div{display:flex;align-items:center;gap:5px;justify-content:space-between}.optBox b{font-weight:700;white-space:nowrap}.optBox button{display:inline-flex;align-items:center;justify-content:center;min-width:26px!important;width:26px;height:26px!important;min-height:0!important;border:1px solid var(--line);background:#fff;border-radius:6px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;padding:0!important;line-height:1}.optBox button.on{background:#990f3d;color:#fff;border-color:#990f3d}.optBox span{min-width:14px;font-size:12px;text-align:center;font-weight:700}.planW{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.planW>.plan{border:0;border-radius:0}.hist{display:flex;gap:6px;padding:6px 8px 0}
+.hist button{min-height:0;width:32px;height:32px;padding:0;border-radius:50%;justify-content:center;font-size:17px;font-weight:700;line-height:1;background:#fff;border:1px solid var(--line);color:#1a1817;opacity:.8;box-shadow:none}
+.hist button:disabled{opacity:.25}.tools:not(:has(button:not([hidden]))){display:none}
+.inv .ir{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.inv .ir b{white-space:nowrap;font-weight:600;color:var(--ink);font-size:15px}.inv .ir small{display:block;font-size:12px}.inv .ir.big{margin-top:4px;color:var(--ink);font-weight:700}.inv .ir.big b{font-size:21px;font-weight:800}
+.planCap{margin:0;padding:2px 10px 8px;text-align:center;font-size:11px;color:var(--mut)}
+.pWrap{position:relative;min-width:0;flex:1 1 220px}#propBtn{width:100%;justify-content:space-between;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff;font-weight:500}#propBtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pSheet{position:absolute;left:0;top:calc(100% + 6px);z-index:50;width:min(360px,calc(100vw - 32px));max-height:60vh;overflow:auto;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pRow{display:flex;align-items:center;border-bottom:1px solid var(--line)}.pRow:last-child{border-bottom:0}.pRow.cur{background:#f7efe9}
+.pRow .pOpen{flex:1;min-width:0;border:0;background:none;color:inherit;border-radius:0;display:block;text-align:left;padding:10px 12px;font-weight:600;font-size:15px;white-space:normal;min-height:52px}.pRow .pOpen small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.pRow .pDel{flex:none;margin-right:8px;min-height:34px;padding:0 10px;font-size:13px;color:#990f3d;background:#fff;border-color:var(--line)}.pRow .pDel.arm{background:#990f3d;color:#fff;border-color:#990f3d}
+[hidden]{display:none!important}
+footer{padding:28px 0 40px;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.info>label:last-child{grid-column:1/-1}.grid{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pin{font-size:11px;padding:2px 6px 2px 4px;gap:4px}.pin .bx{width:14px;height:14px;font-size:10px}.pin small{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#fHall button.na,#fRoom button.na,#fBath button.na,#fBay button.na{opacity:.35;border-style:dashed;cursor:not-allowed}
+@keyframes flashOn{0%,60%{box-shadow:0 0 0 3px #f2b705}100%{box-shadow:none}}button.flash{animation:flashOn 1.6s ease-out}
+.rtName{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;font-weight:400}.rtName:empty{display:none}
+.hist button.rst{width:auto;padding:0 12px;border-radius:16px;font-size:13px;font-weight:600}
+label:has(> .rtAbs){position:relative}.rtAbs{position:absolute;left:0;right:0;top:100%;margin-top:2px;font-size:10.5px;line-height:1.3;word-break:break-all;pointer-events:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>집 수리수리 마수리</h1>
+  <div class="hbar">
+    <select id="propSel" aria-label="저장된 집" hidden></select><div class="pWrap"><button id="propBtn" aria-haspopup="listbox" aria-expanded="false"><span id="propName"></span><i aria-hidden="true">▾</i></button><div id="propSheet" class="pSheet" hidden role="listbox"></div><button id="starBtn" data-starcur class="star hd" aria-pressed="false" aria-label="즐겨찾기">☆</button></div>
+    <button id="newBtn">+ 새 집</button>
+    <button id="dupBtn" title="같은 단지·평형의 다른 호수를 볼 때">복제</button>
+    <button id="delBtn">삭제</button>
+  </div>
+</div></header>
+<div class="wrap">
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tabCheck" aria-selected="true">수리 체크</button>
+    <button role="tab" id="tabList" aria-selected="false">집 목록</button>
+    <button role="tab" id="tabPrice" aria-selected="false">단가 설정</button>
+  </nav>
+  <section class="info loc">
+    <details id="locFold" class="locFold wide"><summary><span id="locSum"></span><em>변경</em></summary><div class="info locIn">
+    <div class="srch wide"><label>단지 검색 (초성 검색, 또는 아래에서 차례로 고르기)<input id="qApt" autocomplete="off" placeholder="예: 강서 한사랑, 야탑 매화" role="combobox" aria-expanded="false" aria-controls="aptList"></label><div id="aptList" class="alist" role="listbox" hidden></div></div>
+    <label class="c3">시·도<select id="sSido"></select></label>
+    <label class="c3">구·시<select id="sGu"></select></label>
+    <label class="c2">동 (법정동)<select id="sDong"></select></label>
+    <label class="c4"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block">단지 <small class="muted asof">· 단지 목록 26년 12월 기준</small></span><select id="sApt"></select><small id="aptRt" class="rtName rtAbs"></small></label>
+    <label class="c3">평형 (전용)<select id="sArea"></select><span id="areaSrc" style="font-size:12px"></span></label><div class="c3 upW"><span class="upCap" aria-hidden="true">평면도</span><label class="btn">평면도 올리기<input type="file" id="file" accept="image/*" hidden></label></div>
+    <select id="sPy" hidden aria-hidden="true" tabindex="-1"></select>
+    <div class="wide pick"><div class="prow"><span class="plbl">구조</span><span id="fHall" class="seg"></span><span id="fRoom" class="seg"></span><span id="fBath" class="seg"></span></div><div class="prow"><span id="fBay" class="seg"></span></div><div id="fNote" class="muted"></div></div>
+      <label class="wide" hidden>평면도 직접 고르기<select id="tplSel" aria-label="평면도 선택"></select></label>
+    </div></details>
+    <label class="wide">동 · 호수<span class="hoRow"><input id="pHo" placeholder="예: 101동 1203호"><button type="button" class="star dk" data-starcur aria-pressed="false" aria-label="즐겨찾기">☆ 즐겨찾기</button></span></label>
+    <div class="money wide"><label>매매<span class="wonBox"><input id="pPrice" class="won" type="text" inputmode="numeric" placeholder="예: 75000" autocomplete="off"><i class="u">(만원)</i></span></label><label>전세<span class="wonBox"><input id="pJeon" class="won" type="text" inputmode="numeric" placeholder="예: 45000" autocomplete="off"><i class="u">(만원)</i></span></label><label>투자금<input id="pInv" readonly tabindex="-1" placeholder="자동" style="background:#f3efe9"></label></div>
+    <input id="pMemo" type="hidden">
+  </section>
+  <div id="viewCheck" class="grid">
+    <div>
+      <div class="tools">
+        <button id="autoBtn" hidden>이름표 자동 맞추기</button><button id="moveBtn">이름표 옮기기</button><button id="planDel" hidden>올린 평면도 지우기</button>
+      </div>
+      <div class="planW"><div class="hist"><button id="undoBtn" disabled aria-label="되돌리기" title="되돌리기">←</button><button id="redoBtn" disabled aria-label="다시 실행" title="다시 실행">→</button><button id="resetBtn" class="rst" aria-label="평면도 체크 초기화" title="평면도 체크 초기화">초기화</button></div><div id="plan" class="plan"></div><p class="planCap">수리가 필요한 곳의 체크박스를 누르세요. 이미 확장된 곳은 발코니를 눌러 표시</p><p class="planCap" id="cap4" style="margin-top:-10px" hidden>4베이는 신축이 많아 기본 확장 구조로 표시했어요</p></div>
+      <div class="note"><label for="pNote">메모</label><textarea id="pNote" rows="3" placeholder="예: 안방 곰팡이, 샷시 상태 양호, 1층 필로티 위, 남향"></textarea>
+       <div class="noteBar"><button id="sumBtn" hidden>메모 요약</button><span class="muted" id="sumHint" hidden></span></div>
+       <div id="sumBox" hidden><b>요약</b><span id="sumText"></span><button id="sumDel" class="link">요약 지우기</button></div></div>
+      
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h2 style="margin:0">인테리어</h2>
+        <div class="seg" role="group" aria-label="평형대"><button id="sz20">20평대</button><button id="sz30">30평대</button></div>
+      </div>
+      <h3>한 번에 고르기</h3>
+      <div class="pre" id="pre"></div>
+      <details class="fold"><summary><span>집 전체 항목</span><small>도배·장판·마루~페인트</small><b id="sumWhole"></b></summary><div id="whole"></div></details>
+      <details class="fold"><summary><span>평면도에서 체크한 곳</span><small>욕실·주방·확장 등</small><b id="sumRoom"></b></summary><div id="roomList"></div></details>
+      <div class="tot"><span>예상 수리비</span><strong id="tot"></strong></div>
+      <div id="inv" class="inv"></div>
+      <div class="acts"><button id="imgBtn" class="pri">요약 이미지</button><button id="copyBtn">내역 복사</button><button id="clearBtn">전체 해제</button></div>
+    </div>
+  </div>
+  <div id="viewList" hidden>
+    <div class="tools" style="justify-content:space-between;align-items:center"><h2 style="margin:0">본 집 <span id="listCnt" class="muted"></span></h2><button id="starOnly" class="star sm" aria-pressed="false">★만 보기</button><span style="flex:1"></span><button id="listNew" class="pri">+ 새 집</button></div>
+    <div id="cards"></div>
+  </div>
+  <div id="viewPrice" hidden>
+    <h2>단가 설정 (만원)</h2>
+    <p class="muted">처음 값은 보내주신 표 기준이에요. 바꾸면 모든 집에 적용돼요. 철거, 전기·설비, 목공 범위에 따라 실제 비용은 달라질 수 있어요.</p>
+    <div class="tools"><button id="resetPrices">처음 값으로</button></div>
+    <div style="overflow-x:auto"><table><thead><tr><th>항목</th><th>어디에</th><th class="n">20평대</th><th class="n">30평대</th></tr></thead><tbody id="ptable"></tbody></table></div>
+  </div>
+  </div>
+<div id="toast" role="status"></div>
+<div id="mbar"><span>예상 수리비 <b id="mtot"></b></span><button id="mImg">요약 이미지</button></div>
+<div id="imgDlg" hidden><div class="dlg"><p class="muted">휴대폰은 이미지를 길게 눌러 사진에 저장하거나 공유할 수 있어요.</p><img id="imgOut" alt="수리비 요약 이미지"><div class="acts"><button id="imgShare" class="pri" hidden>공유 · 사진 저장</button><button id="imgSave" hidden>이미지 저장</button><button id="imgClose">닫기</button></div></div></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+// 공간별 항목 (평면도 체크): 만원 [20평대, 30평대]
+const RI={bath:{id:'bath',n:'욕실 수리',p:[400,400]},kitchen:{id:'sink',n:'싱크대',p:[400,400]},entry:{id:'shoe',n:'신발장',p:[70,70]},living:{id:'ext_liv',n:'확장',p:[180,180]},room:{id:'ext_room',n:'확장',p:[140,140]}};
+const RIW={bath:'욕실마다',kitchen:'주방',entry:'현관',living:'거실',room:'방마다'};
+// 집 전체 공사
+const WH=[
+ {id:'wall',n:'도배',p:[180,230]},{id:'floor',n:'장판',p:[100,120],s:'1.8T'},{id:'maru',n:'마루',p:[250,350],s:'강마루'},
+ {id:'sash',n:'샷시',p:[950,1200]},{id:'tile',n:'타일',p:[200,250],s:'발코니·현관·주방'},{id:'light',n:'조명',p:[100,100]},
+ {id:'door',n:'도어(문선)',p:[240,300],s:'+9mm 문선'},{id:'mold',n:'걸레받이+몰딩',p:[90,90]},{id:'film',n:'필름',p:[200,270],s:'방화문·방문'},{id:'paint',n:'페인트',p:[80,90],s:'베란다 탄성'}];
+const ALLROOM=['wall','floor','maru','tile','light','door','mold','film','paint'];
+const PRE=[['도배만',['wall']],['도배+장판',['wall','floor']],['도배+필름',['wall','film']],['도배+장판+필름',['wall','floor','film']],['샷시 빼고 올수리',ALLROOM,1],['샷시 포함 올수리',[...ALLROOM,'sash'],1]];
+const preOn=i=>{const ids=PRE[i][1],w=Object.keys(cur.whole||{}).filter(k=>cur.whole[k]);return w.length===ids.length&&ids.every(k=>cur.whole[k])};
+const DEF=Object.fromEntries([...Object.values(RI),...WH].map(i=>[i.id,i.p]));
+
+// 평면도 템플릿: vb=[x,y,w,h], 방=[id,이름,종류,㎡,[[x,y,w,h],...]], deco=회색 수납·덕트
+const TPL={
+ '59-2':{y:2,l:'59㎡ 계단식 · 욕실1',d:'현관 중앙',h:'계단',b:1,ex:59,sup:25,vb:[85,45,630,640],rooms:[
+  ['bb','작은방1 발코니','balcony',1.2,[[100,60,200,60]]],['bb2','주방 발코니','balcony',1.2,[[300,60,200,60]]],['bb3','작은방2 발코니','balcony',1.2,[[500,60,200,60]]],
+  ['r2','작은방 1','room',7.2,[[100,120,200,170]]],['kit','주방·식당','kitchen',9,[[300,120,200,230]]],['r3','작은방 2','room',7.2,[[500,120,200,190]]],
+  ['bath','욕실','bath',4,[[100,290,200,140]]],['ent','현관','entry',2,[[610,310,90,120]]],
+  ['mb','안방','room',11,[[100,430,250,170]]],['liv','거실','living',14,[[350,430,350,170],[300,350,310,80],[500,310,110,40]]],
+  ['fb','안방 발코니','balcony',4,[[100,600,250,70]]],['fb2','거실 발코니','balcony',6,[[350,600,350,70]]]],deco:[]},
+ '59-c':{y:2,l:'59㎡ 복도식 · 욕실1',d:'2베이',h:'복도',b:1,ex:59,sup:25,vb:[85,45,548,709],rooms:[['bb','다용도실','balcony',1.4,[[100,60,99,115]],'kit'],['r2','작은방 1','room',5.0,[[199,60,158,183]]],['ent','현관','entry',1.8,[[357,60,87,81]]],['kit','주방·식당','kitchen',11.7,[[100,175,99,232],[199,243,158,164],[357,141,87,267]]],['r3','작은방 2','room',7.6,[[444,60,174,198]]],['bath','욕실','bath',3.5,[[444,258,174,149]]],['liv','거실','living',11.5,[[100,407,257,236]]],['mb','안방','room',12.3,[[357,407,260,236]]],['fb2','거실 발코니','balcony',4.2,[[100,643,257,96]]],['fb','안방 발코니','balcony',3.5,[[357,643,208,96]]]],deco:[[565,643,53,96]]},
+ '59-s2':{y:2,l:'59㎡ 계단식 · 방2 · 욕실1',d:'방2 · 2베이',h:'계단',b:1,ex:59,sup:25,vb:[85,45,606,830],rooms:[
+  ['bb','주방 발코니','balcony',2.2,[[420,60,256,88]]],['bb2','작은방 발코니','balcony',2.8,[[100,60,320,88]]],['r2','작은방','room',9.5,[[100,148,320,184]]],
+  ['kit','주방·식당','kitchen',12.8,[[420,148,256,184],[316,332,260,128]]],['ent','현관','entry',1.8,[[576,332,100,128]]],['bath','욕실','bath',3.8,[[132,332,184,128]]],
+  ['liv','거실','living',11.9,[[412,460,264,288]]],['mb','안방','room',14,[[100,460,312,288]]],
+  ['fb','거실 발코니','balcony',4.5,[[412,748,264,112]]],['fb2','안방 발코니','balcony',5.5,[[100,748,312,112]]]],deco:[[100,332,32,128]]},
+ '59-c32':{y:2,l:'59㎡ 복도식 · 욕실2',d:'2베이',h:'복도',b:2,ex:59,sup:25,vb:[85,45,548,709],rooms:[['bb','다용도실','balcony',1.4,[[100,60,99,115]],'kit'],['r2','작은방 1','room',5.0,[[199,60,158,183]]],['ent','현관','entry',1.8,[[357,60,87,81]]],['kit','주방·식당','kitchen',11.7,[[100,175,99,232],[199,243,158,164],[357,141,87,267]]],['r3','작은방 2','room',7.6,[[444,60,174,198]]],['bath','공용 욕실','bath',2.8,[[444,258,96,149]]],['mbath','안방 욕실','bath',1.8,[[540,299,78,108]]],['liv','거실','living',11.5,[[100,407,257,236]]],['mb','안방','room',12.3,[[357,407,260,236]]],['fb2','거실 발코니','balcony',4.2,[[100,643,257,96]]],['fb','안방 발코니','balcony',3.5,[[357,643,208,96]]]],deco:[[540,258,78,40],[565,643,53,96]]},
+ '59-c2':{y:2,l:'59㎡ 복도식 · 방2 · 욕실1',d:'방2 · 2베이',h:'복도',b:1,ex:59,sup:25,vb:[85,45,606,830],rooms:[
+  ['bb','다용도실','balcony',1.5,[[152,60,110,128]]],['ent','현관','entry',1.8,[[262,60,94,128]]],['r2','작은방','room',8,[[356,60,216,240]]],
+  ['kit','주방·식당','kitchen',12.8,[[100,188,256,272],[356,364,104,96]]],['bath','욕실','bath',3.8,[[460,300,216,160]]],
+  ['liv','거실','living',11.9,[[100,460,264,288]]],['mb','안방','room',14,[[364,460,312,288]]],
+  ['fb','거실 발코니','balcony',4.5,[[100,748,264,112]]],['fb2','안방 발코니','balcony',5.5,[[364,748,312,112]]]],deco:[[100,60,52,128],[356,300,104,64]]},
+ '59-22':{y:2,l:'59㎡ 계단식 · 욕실2',d:'2베이',h:'계단',b:2,wq:[440,330],ex:59,sup:25,vb:[180,75,440,515],rooms:[
+  ['bb','작은방1 발코니','balcony',4,[[195,88,150,60]]],['r2','작은방 1','room',9.95,[[195,148,150,134]]],['mbath','안방 욕실','bath',3,[[195,305,72,73]]],['bath','공용 욕실','bath',4,[[267,282,78,96]]],
+  ['bb3','주방 발코니','balcony',2,[[345,88,130,60]]],['kit','주방·식당','kitchen',13,[[345,148,130,164],[475,282,60,30]]],['bb2','작은방2 발코니','balcony',2,[[475,88,125,60]],'r3'],['r3','작은방 2','room',8.1,[[475,148,125,134]]],['ent','현관','entry',2.5,[[535,282,65,96]]],
+  ['liv','거실','living',21.12,[[345,312,190,66],[398,378,202,147]]],['mb','안방','room',14.84,[[195,378,203,147]]],['fb','안방 발코니','balcony',5,[[245,525,153,52]]],['fb2','거실 발코니','balcony',8,[[398,525,202,52]]]],deco:[[195,282,72,23],[195,525,50,52]]},
+ '59-3':{y:3,l:'59㎡ 계단식 · 욕실2',d:'3베이',h:'계단',b:2,ex:59,sup:25,vb:[85, 45, 630, 572],rooms:[['bb', '주방 발코니', 'balcony', 2.1, [[266, 94, 220, 54]]], ['bb2', '작은방1 발코니', 'balcony', 1.4, [[486, 94, 214, 54]]], ['ent', '현관', 'entry', 1.8, [[168, 231, 98, 68]]], ['bath', '공용 욕실', 'bath', 2.8, [[100, 299, 68, 73]]], ['kit', '주방·식당', 'kitchen', 7.7, [[266, 148, 220, 151], [486, 270, 92, 29]]], ['r2', '작은방 1', 'room', 7.5, [[486, 148, 214, 122]]], ['liv', '거실', 'living', 19.2, [[256, 372, 229, 156], [240, 299, 338, 73], [168, 299, 72, 73]]], ['mbath', '안방 욕실', 'bath', 2.4, [[578, 270, 122, 102]]], ['r3', '작은방 2', 'room', 7.3, [[100, 372, 156, 156]]], ['mb', '안방', 'room', 11.1, [[486, 372, 215, 156]]], ['fb3', '작은방2 발코니', 'balcony', 2.8, [[100, 528, 156, 73]]], ['fb2', '거실 발코니', 'balcony', 4.2, [[256, 528, 229, 73]]], ['fb', '안방 발코니', 'balcony', 3.5, [[486, 528, 215, 73]]]],deco:[]},
+ '59-31':{y:3,l:'59㎡ 계단식 · 욕실1',d:'3베이',h:'계단',b:1,ex:59,sup:25,vb:[85, 45, 614, 652],rooms:[['bb', '주방 발코니', 'balcony', 2, [[258, 60, 216, 91]]], ['bb2', '작은방1 발코니', 'balcony', 2, [[474, 60, 210, 91]]], ['ent', '현관', 'entry', 2, [[142, 151, 116, 162]]], ['kit', '주방·식당', 'kitchen', 8.6, [[258, 151, 216, 162]]], ['r2', '작은방 1', 'room', 8.1, [[474, 151, 210, 162]]], ['liv', '거실', 'living', 18.6, [[258, 408, 216, 196], [100, 313, 444, 95]]], ['bath', '욕실', 'bath', 3.5, [[544, 313, 140, 95]]], ['r3', '작은방 2', 'room', 7.7, [[100, 408, 158, 196]]], ['mb', '안방', 'room', 10.6, [[474, 408, 210, 196]]], ['fb3', '작은방2 발코니', 'balcony', 3, [[100, 604, 158, 78]]], ['fb2', '거실 발코니', 'balcony', 4.5, [[258, 604, 216, 78]]], ['fb', '안방 발코니', 'balcony', 4.5, [[474, 604, 210, 78]]]],deco:[[100, 151, 42, 162]]},
+ '59-4':{y:4,l:'59㎡ 계단식 · 욕실2',d:'4베이',h:'계단',b:2,nx:['liv','r2','r3'],lp:{kit:[362,160],liv:[362,400],r3:[535,380],r2:[668,380],fb:[177,437]},wq:[362,280],ex:59,sup:25,vb:[0,0,1,1],rooms:[['bb3','다용도실','util',1.1,[[140,60,115,90]]],['dr','드레스룸','other',3.0,[[100,150,86,89]]],['mbath','안방 욕실','bath',2.2,[[186,150,69,88]]],['kit','주방·식당','kitchen',9.0,[[255,60,214,184]]],['bath','공용 욕실','bath',2.6,[[469,169,132,69]]],['ent','현관','entry',1.9,[[601,169,135,69]]],['liv','거실','living',21.0,[[255,244,214,167],[469,238,267,57],[255,411,214,52]]],['mb','안방','room',10.5,[[100,238,155,172]]],['r3','작은방 2','room',9.4,[[469,296,132,115],[469,411,132,52]]],['r2','작은방 1','room',9.4,[[601,296,135,115],[601,411,135,52]]],['fb','안방 발코니','balcony',3.0,[[175,411,80,52]]]],deco:[[100,411,75,52]]},
+ '59-t':{y:'t',l:'59㎡ 타워형',d:'타워형',h:'계단',b:2,nx:['liv','r2','r3'],wq:[230,385],lp:{liv:[230,290]},ex:59,sup:25,vb:[0,0,1,1],rooms:[['mb','안방','room',7.7,[[150,60,145,170]]],['fb','안방 발코니','balcony',1.8,[[70,60,80,170]],'mb'],['dr','드레스룸','other',2.1,[[295,60,114,86]]],['mbath','안방 욕실','bath',2.4,[[295,146,114,84]]],['bath','공용 욕실','bath',2.8,[[409,143,110,88]]],['ent','현관','entry',1.8,[[519,143,84,88]]],['liv','거실','living',18.9,[[150,230,161,209],[70,230,80,209]]],['hall','복도','hall',0,[[311,230,349,58]]],['kit','주방·식당','kitchen',7.0,[[311,289,178,149],[311,438,178,94]]],['bb','다용도실','util',2.1,[[204,438,107,94]]],['r2','작은방 1','room',7.0,[[489,289,162,116],[489,405,162,45]]],['r3','작은방 2','room',7.0,[[651,289,162,116],[651,405,162,45]]]],deco:[]},
+ '84-c31':{y:2,l:'84㎡ 복도식 · 욕실1',d:'2베이',h:'복도',b:1,ex:84,sup:34,vb:[85,45,548,709],rooms:[['bb','다용도실','balcony',2,[[100,60,99,115]],'kit'],['r2','작은방 1','room',7.21,[[199,60,158,183]]],['ent','현관','entry',2.5,[[357,60,87,81]]],['kit','주방·식당','kitchen',16.69,[[100,175,99,232],[199,243,158,164],[357,141,87,267]]],['r3','작은방 2','room',10.88,[[444,60,174,198]]],['bath','욕실','bath',5,[[444,258,174,149]]],['liv','거실','living',16.36,[[100,407,257,236]]],['mb','안방','room',17.55,[[357,407,260,236]]],['fb2','거실 발코니','balcony',6,[[100,643,257,96]]],['fb','안방 발코니','balcony',5,[[357,643,208,96]]]],deco:[[565,643,53,96]]},
+ '84-c':{y:2,l:'84㎡ 복도식 · 욕실2',d:'2베이',h:'복도',b:2,ex:84,sup:34,vb:[85,45,548,709],rooms:[['bb','다용도실','balcony',2,[[100,60,99,115]],'kit'],['r2','작은방 1','room',7.21,[[199,60,158,183]]],['ent','현관','entry',2.5,[[357,60,87,81]]],['kit','주방·식당','kitchen',16.69,[[100,175,99,232],[199,243,158,164],[357,141,87,267]]],['r3','작은방 2','room',10.88,[[444,60,174,198]]],['bath','공용 욕실','bath',4,[[444,258,96,149]]],['mbath','안방 욕실','bath',2.5,[[540,299,78,108]]],['liv','거실','living',16.36,[[100,407,257,236]]],['mb','안방','room',17.55,[[357,407,260,236]]],['fb2','거실 발코니','balcony',6,[[100,643,257,96]]],['fb','안방 발코니','balcony',5,[[357,643,208,96]]]],deco:[[540,258,78,40],[565,643,53,96]]},
+ '84-31':{y:3,l:'84㎡ 계단식 · 욕실1',d:'3베이',h:'계단',b:1,ex:84,sup:34,vb:[85, 45, 614, 652],rooms:[['bb', '주방 발코니', 'balcony', 2.8, [[258, 60, 216, 91]]], ['bb2', '작은방1 발코니', 'balcony', 2.8, [[474, 60, 210, 91]]], ['ent', '현관', 'entry', 2.8, [[142, 151, 116, 162]]], ['kit', '주방·식당', 'kitchen', 12.0, [[258, 151, 216, 162]]], ['r2', '작은방 1', 'room', 11.3, [[474, 151, 210, 162]]], ['liv', '거실', 'living', 26.0, [[258, 408, 216, 196], [100, 313, 444, 95]]], ['bath', '욕실', 'bath', 4.9, [[544, 313, 140, 95]]], ['r3', '작은방 2', 'room', 10.8, [[100, 408, 158, 196]]], ['mb', '안방', 'room', 14.8, [[474, 408, 210, 196]]], ['fb3', '작은방2 발코니', 'balcony', 4.2, [[100, 604, 158, 78]]], ['fb2', '거실 발코니', 'balcony', 6.3, [[258, 604, 216, 78]]], ['fb', '안방 발코니', 'balcony', 6.3, [[474, 604, 210, 78]]]],deco:[[100, 151, 42, 162]]},
+ '84-21':{y:2,l:'84㎡ 계단식 · 욕실1',d:'현관 중앙',h:'계단',b:1,ex:84,sup:34,vb:[85,45,630,640],rooms:[
+  ['bb','작은방1 발코니','balcony',1.7,[[100,60,200,60]]],['bb2','주방 발코니','balcony',1.7,[[300,60,200,60]]],['bb3','작은방2 발코니','balcony',1.7,[[500,60,200,60]]],
+  ['r2','작은방 1','room',10.1,[[100,120,200,170]]],['kit','주방·식당','kitchen',12.6,[[300,120,200,230]]],['r3','작은방 2','room',10.1,[[500,120,200,190]]],
+  ['bath','욕실','bath',5.6,[[100,290,200,140]]],['ent','현관','entry',2.8,[[610,310,90,120]]],
+  ['mb','안방','room',15.4,[[100,430,250,170]]],['liv','거실','living',19.6,[[350,430,350,170],[300,350,310,80],[500,310,110,40]]],
+  ['fb','안방 발코니','balcony',5.6,[[100,600,250,70]]],['fb2','거실 발코니','balcony',8.4,[[350,600,350,70]]]],deco:[]},
+ '84-2':{y:2,l:'84㎡ 2베이',d:'2베이',h:'계단',b:2,wq:[440,330],ex:84,sup:34,vb:[180,75,440,515],rooms:[
+  ['bb','작은방1 발코니','balcony',4,[[195,88,150,60]]],['r2','작은방 1','room',9.95,[[195,148,150,134]]],['mbath','안방 욕실','bath',3,[[195,305,72,73]]],['bath','공용 욕실','bath',4,[[267,282,78,96]]],
+  ['bb3','주방 발코니','balcony',2,[[345,88,130,60]]],['kit','주방·식당','kitchen',13,[[345,148,130,164],[475,282,60,30]]],['bb2','작은방2 발코니','balcony',2,[[475,88,125,60]],'r3'],['r3','작은방 2','room',8.1,[[475,148,125,134]]],['ent','현관','entry',2.5,[[535,282,65,96]]],
+  ['liv','거실','living',21.12,[[345,312,190,66],[398,378,202,147]]],['mb','안방','room',14.84,[[195,378,203,147]]],['fb','안방 발코니','balcony',5,[[245,525,153,52]]],['fb2','거실 발코니','balcony',8,[[398,525,202,52]]]],deco:[[195,282,72,23],[195,525,50,52]]},
+ '84-3':{y:3,l:'84㎡ 3베이',d:'3베이',h:'계단',b:2,ex:84,sup:34,vb:[85, 45, 630, 572],rooms:[['bb', '주방 발코니', 'balcony', 3, [[266, 94, 220, 54]]], ['bb2', '작은방1 발코니', 'balcony', 2, [[486, 94, 214, 54]]], ['ent', '현관', 'entry', 2.5, [[168, 231, 98, 68]]], ['bath', '공용 욕실', 'bath', 4, [[100, 299, 68, 73]]], ['kit', '주방·식당', 'kitchen', 11, [[266, 148, 220, 151], [486, 270, 92, 29]]], ['r2', '작은방 1', 'room', 10.7, [[486, 148, 214, 122]]], ['liv', '거실', 'living', 27.4, [[256, 372, 229, 156], [240, 299, 338, 73], [168, 299, 72, 73]]], ['mbath', '안방 욕실', 'bath', 3.5, [[578, 270, 122, 102]]], ['r3', '작은방 2', 'room', 10.4, [[100, 372, 156, 156]]], ['mb', '안방', 'room', 15.9, [[486, 372, 215, 156]]], ['fb3', '작은방2 발코니', 'balcony', 4, [[100, 528, 156, 73]]], ['fb2', '거실 발코니', 'balcony', 6, [[256, 528, 229, 73]]], ['fb', '안방 발코니', 'balcony', 5, [[486, 528, 215, 73]]]],deco:[]},
+ '84-4':{y:4,l:'84㎡ 4베이',d:'4베이',h:'계단',b:2,nx:['liv','r2','r3'],lp:{kit:[362,160],liv:[362,400],r3:[535,380],r2:[668,380],fb:[177,437]},wq:[362,280],ex:84,sup:34,vb:[0,0,1,1],rooms:[['bb3','다용도실','util',1.5,[[140,60,115,90]]],['dr','드레스룸','other',4.0,[[100,150,86,89]]],['mbath','안방 욕실','bath',3,[[186,150,69,88]]],['kit','주방·식당','kitchen',12.0,[[255,60,214,184]]],['bath','공용 욕실','bath',3.5,[[469,169,132,69]]],['ent','현관','entry',2.5,[[601,169,135,69]]],['liv','거실','living',28.0,[[255,244,214,167],[469,238,267,57],[255,411,214,52]]],['mb','안방','room',14,[[100,238,155,172]]],['r3','작은방 2','room',12.5,[[469,296,132,115],[469,411,132,52]]],['r2','작은방 1','room',12.5,[[601,296,135,115],[601,411,135,52]]],['fb','안방 발코니','balcony',4,[[175,411,80,52]]]],deco:[[100,411,75,52]]},
+ '84-44':{y:4,l:'84㎡ 4베이 · 방4',d:'4베이',h:'계단',b:2,nx:['liv','r2','r3','r4'],lp:{liv:[362,400],r3:[543,380],r2:[691,380],fb:[177,437]},wq:[362,290],ex:84,sup:34,vb:[0,0,1,1],rooms:[['bb3','다용도실','util',1.5,[[140,60,115,90]]],['dr','드레스룸','other',4.0,[[100,150,86,89]]],['mbath','안방 욕실','bath',3,[[186,150,69,88]]],['kit','주방·식당','kitchen',12.0,[[255,60,186,184]]],['r4','알파룸','room',9,[[441,112,159,126]]],['ent','현관','entry',2.5,[[600,169,75,69]]],['bath','공용 욕실','bath',3.5,[[675,169,90,127]]],['liv','거실','living',28.0,[[255,244,214,167],[469,238,207,57],[255,411,214,52]]],['mb','안방','room',14,[[100,238,155,172]]],['r3','작은방 2','room',12.5,[[469,296,148,115],[469,411,148,52]]],['r2','작은방 1','room',12.5,[[617,296,148,115],[617,411,148,52]]],['fb','안방 발코니','balcony',4,[[175,411,80,52]]]],deco:[[100,411,75,52]]},
+ '84-t':{y:'t',l:'84㎡ 타워형',d:'타워형',h:'계단',b:2,nx:['liv','r2','r3'],wq:[230,385],lp:{liv:[230,290]},ex:84,sup:34,vb:[0,0,1,1],rooms:[['mb','안방','room',11,[[150,60,145,170]]],['fb','안방 발코니','balcony',2.5,[[70,60,80,170]],'mb'],['dr','드레스룸','other',3,[[295,60,114,86]]],['mbath','안방 욕실','bath',3.5,[[295,146,114,84]]],['bath','공용 욕실','bath',4,[[409,143,110,88]]],['ent','현관','entry',2.5,[[519,143,84,88]]],['liv','거실','living',27.0,[[150,230,161,209],[70,230,80,209]]],['hall','복도','hall',0,[[311,230,349,58]]],['kit','주방·식당','kitchen',10.0,[[311,289,178,149],[311,438,178,94]]],['bb','다용도실','util',3,[[204,438,107,94]]],['r2','작은방 1','room',10.0,[[489,289,162,116],[489,405,162,45]]],['r3','작은방 2','room',10.0,[[651,289,162,116],[651,405,162,45]]]],deco:[]},
+};
+const partsOf=r=>!r?[]:Array.isArray(r[0])?r:[r];
+// 평면도 좌표 맞추기: 가까운(9px 이내) 벽 위치를 하나로 모아 방 사이 틈을 없앰 → 내부 선이 모두 같은 얇은 선
+let SNAP=null;
+function mkSnap(rects){const cl=vals=>{const v=[...new Set(vals)].sort((a,b)=>a-b),m=new Map();let g=[];const flush=()=>{const c=Math.round(g.reduce((a,b)=>a+b,0)/g.length);g.forEach(x=>m.set(x,c));g=[]};for(const x of v){if(g.length&&x-g[g.length-1]>9)flush();g.push(x)}if(g.length)flush();return x=>m.has(x)?m.get(x):x};
+ const X=cl(rects.flatMap(q=>[+q[0],+q[0]+ +q[2]])),Y=cl(rects.flatMap(q=>[+q[1],+q[1]+ +q[3]]));return q=>{const x=X(+q[0]),y=Y(+q[1]);return[x,y,X(+q[0]+ +q[2])-x,Y(+q[1]+ +q[3])-y]}}
+const SP=r=>SNAP?partsOf(r).map(SNAP):partsOf(r);
+let EXTRA={},KW=1;const PR=r=>[...SP(r.r),...(EXTRA[r.id]||[])];
+// 회색 칸(수납·덕트·틈)은 맞닿은 공간에 합침: 욕실·주방·발코니·현관을 먼저, 없으면 가장 길게 맞닿은 곳
+function mergeGray(grays,rs){EXTRA={};const left=[];const PRI={bath:3,kitchen:3,balcony:3,entry:2,other:1,living:1,room:0};
+ const edge=(a,b)=>{const ov=(p1,p2,q1,q2)=>Math.min(p2,q2)-Math.max(p1,q1);if(Math.abs(a[1]+a[3]-b[1])<1||Math.abs(b[1]+b[3]-a[1])<1)return ov(a[0],a[0]+a[2],b[0],b[0]+b[2]);if(Math.abs(a[0]+a[2]-b[0])<1||Math.abs(b[0]+b[2]-a[0])<1)return ov(a[1],a[1]+a[3],b[1],b[1]+b[3]);return 0};
+ let todo=[...grays];for(let pass=0;pass<4&&todo.length;pass++){const next=[];for(const g of todo){let best=null,bs=-1;for(const r of rs){const L=Math.max(0,...PR(r).map(q=>edge(g,q)));if(L>1){const sc=(PRI[r.type]??0)*100000+L;if(sc>bs){bs=sc;best=r}}}
+  if(best)(EXTRA[best.id]??=[]).push(g);else next.push(g)}todo=next}return todo}
+// 방으로 둘러싸인 빈 칸(틈) 찾기 → 회색 수납처럼 칠함
+// 얇은 내부선: 같은 방(또는 주방·거실)끼리 맞닿은 부분은 선을 그리지 않음
+function thinLines(items){const segs=[];const cut=(a1,a2,cuts)=>{let r=[[a1,a2]];for(const [c1,c2] of cuts)r=r.flatMap(([x,y])=>c2<=x||c1>=y?[[x,y]]:[...(c1>x?[[x,c1]]:[]),...(c2<y?[[c2,y]]:[])]);return r.filter(([x,y])=>y-x>.5)};
+ for(const [p,g] of items){const [x,y,w,h]=p;const E=[['h',y,x,x+w,-1],['h',y+h,x,x+w,1],['v',x,y,y+h,-1],['v',x+w,y,y+h,1]];
+  for(const [o,c,a1,a2,sd] of E){const cuts=[];for(const [q,g2] of items){if(q===p||g2!==g)continue;const [qx,qy,qw,qh]=q;
+    if(o==='h'){const qc=sd<0?qy+qh:qy;if(Math.abs(qc-c)<.5)cuts.push([qx,qx+qw])}else{const qc=sd<0?qx+qw:qx;if(Math.abs(qc-c)<.5)cuts.push([qy,qy+qh])}}
+   for(const [u,v] of cut(a1,a2,cuts))segs.push(o==='h'?`<line x1="${u}" y1="${c}" x2="${v}" y2="${c}"/>`:`<line x1="${c}" y1="${u}" x2="${c}" y2="${v}"/>`)}}
+ return segs.join('')}
+function holes(rects){const xs=[...new Set(rects.flatMap(q=>[q[0],q[0]+q[2]]))].sort((a,b)=>a-b),ys=[...new Set(rects.flatMap(q=>[q[1],q[1]+q[3]]))].sort((a,b)=>a-b);
+ const W=xs.length-1,H=ys.length-1,cov=(i,j)=>{const cx=(xs[i]+xs[i+1])/2,cy=(ys[j]+ys[j+1])/2;return rects.some(q=>cx>q[0]&&cx<q[0]+q[2]&&cy>q[1]&&cy<q[1]+q[3])};
+ const C=[];for(let i=0;i<W;i++){C[i]=[];for(let j=0;j<H;j++)C[i][j]=cov(i,j)?1:0}
+ const st=[];for(let i=0;i<W;i++)for(let j=0;j<H;j++)if((i===0||j===0||i===W-1||j===H-1)&&!C[i][j]){C[i][j]=2;st.push([i,j])}
+ while(st.length){const [i,j]=st.pop();for(const [a,b] of [[i+1,j],[i-1,j],[i,j+1],[i,j-1]])if(a>=0&&b>=0&&a<W&&b<H&&!C[a][b]){C[a][b]=2;st.push([a,b])}}
+ const out=[];for(let i=0;i<W;i++)for(let j=0;j<H;j++)if(!C[i][j])out.push([xs[i],ys[j],xs[i+1]-xs[i],ys[j+1]-ys[j]]);return out}
+const R=(vb,id,name,type,m2,r,adj)=>{const ps=partsOf(r);const b=ps.reduce((a,p)=>p[2]*p[3]>a[2]*a[3]?p:a,ps[0]||[0,0,0,0]);return{id,name,type,m2,r:ps.length?ps:null,x:ps.length?(b[0]+b[2]/2-vb[0])/vb[2]*100:50,y:ps.length?(b[1]+b[3]/2-vb[1])/vb[3]*100:50,note:'',...(adj?{adj}:{})}};
+for(const t of Object.values(TPL)){const ps=[...t.rooms.flatMap(r=>!r[4]?[]:Array.isArray(r[4][0])?r[4]:[r[4]]),...(t.deco||[])];if(!ps.length)continue;const x0=Math.min(...ps.map(p=>p[0])),y0=Math.min(...ps.map(p=>p[1])),x1=Math.max(...ps.map(p=>p[0]+p[2])),y1=Math.max(...ps.map(p=>p[1]+p[3])),m=8;t.vb=[x0-m,y0-m,x1-x0+2*m,y1-y0+2*m]}
+{const G={};for(const [k,t] of Object.entries(TPL)){if(t.vb)G[k]=Math.sqrt(t.rooms.length*t.vb[2]/t.vb[3])}const mx=Math.max(...Object.values(G));for(const k in G)TPL[k].fs=Math.max(.75,Math.pow(G[k]/mx,.8))}
+const defRooms=(k='84-3')=>{const t=TPL[k],v=t.vb;return[R(v,'all','집 전체 공통','all',0,null),...t.rooms.map(a=>{const r=R(v,...a),q=t.lp?.[r.id];if(q){r.x=(q[0]-v[0])/v[2]*100;r.y=(q[1]-v[1])/v[3]*100}return r})]};
+
+function migrate(p){
+ if(!(p.v>=3)){p.tpl=TPL[p.tpl]?p.tpl:'84-3';const d=defRooms(p.tpl);for(const r of p.rooms){const m=d.find(x=>x.id===r.id);r.r=m?m.r:null;if(m&&!p.plan){r.x=m.x;r.y=m.y}}}
+ if(!(p.v>=4)){p.size=(+p.ex||TPL[p.tpl].ex)<70?20:30;p.chk={};p.whole={};for(const r of p.rooms)if(r.id==='dr'||r.id==='alpha')r.type='other';delete p.sel;delete p.cust;delete p.cont}
+ p.v=4;p.chk??={};p.whole??={};if(!p.plan&&TPL[p.tpl])p.rooms=defRooms(p.tpl);return p}
+const newProp=(name='',k='84-3')=>({id:uid(),v:4,name,tpl:k,size:TPL[k].ex<70?20:30,memo:'',plan:null,rooms:defRooms(k),chk:{},whole:{},created:Date.now(),updated:Date.now()});
+function blankProp(){const p=newProp('');p.blank=true;return p}
+function sampleProp(){const p=newProp('');p.loc={s:'서울특별시',g:'강서구',d:'등촌동',c:'A15783907',n:'한사랑2차삼성아파트(등촌동)'};p.area=84;p.sample=true;p.memo='예시예요. 고치면 바로 저장돼요.';['bath','mbath','kit'].forEach(i=>p.chk[i]=true);['wall','floor','film'].forEach(i=>p.whole[i]=true);return p}
+
+let props=[],cur=null,prices={},moveMode=false,undo=[],db=null,assets=null,drag=null;
+const si=(p=cur)=>p.size==20?0:1;
+const price=(id,p=cur)=>+(prices[id]?.[si(p)]??DEF[id]?.[si(p)]??0);
+const NOX={};function noExtIds(k){if(NOX[k])return NOX[k];const o=new Set();if(TPL[k]?.h==='복도'){const sv=cur;try{cur={rooms:defRooms(k)};for(const r of cur.rooms)if(EXT_T[r.type]&&!cur.rooms.some(b=>b.type==='balcony'&&b.name!=='다용도실'&&adjInfo(b)?.o===r))o.add(r.id)}finally{cur=sv}}(TPL[k]?.nx||[]).forEach(i=>o.add(i));return NOX[k]=o}
+const canChk=(r,p=cur)=>!!RI[r.type]&&(p.plan||!noExtIds(p.tpl).has(r.id));
+const isOn=(r,p=cur)=>!!(p.chk?.[r.id]&&canChk(r,p));
+function lines(p=cur){const L=[];for(const r of p.rooms)if(isOn(r,p))L.push([`${r.name} ${RI[r.type].n}`,price(RI[r.type].id,p)]);for(const w of WH)if(p.whole?.[w.id])L.push([w.n,price(w.id,p)]);return L}
+const invOf=(p=cur)=>{const a=+p.price||0;return a?a-(+p.jeon||0):0};
+const total=(p=cur)=>lines(p).reduce((a,l)=>a+l[1],0);
+const man=n=>{n=Math.round(n);if(Math.abs(n)<10000)return n.toLocaleString('ko-KR')+'만원';const e=Math.floor(n/10000),r=n%10000;return e+'억'+(r?' '+r.toLocaleString('ko-KR')+'만':'')+'원'};
+const planUrl=p=>{const pl=p.plan;if(!pl)return null;if(pl.asset&&/^[\w-]+$/.test(pl.asset))return'/_blob/'+pl.asset;if(typeof pl.data==='string'&&pl.data.startsWith('data:image/'))return pl.data;return null};
+
+// 저장
+const LS='repaircalc.v2';
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({props,prices,cur:cur?.id}))}catch(e){}}
+function lsLoad(){try{return JSON.parse(localStorage.getItem(LS)||'null')}catch(e){return null}}
+const timers={};
+function save(p=cur){
+ delete p.blank;if(p.sample){p.sample=false;if(p.memo.startsWith('예시예요'))p.memo='';$('#pMemo').value=p.memo}p.name=nameOf(p);
+ if(!props.includes(p))props.push(p);
+ p.updated=Date.now();lsSave();renderPropSel();try{renderList()}catch(e){}
+ if(db){clearTimeout(timers[p.id]);timers[p.id]=setTimeout(()=>db.doc('props/'+p.id).set(JSON.parse(JSON.stringify(p))).catch(e=>toast('저장하지 못했어요')),600)}
+}
+let redo=[];function histBtns(){$('#undoBtn').disabled=!undo.length;$('#redoBtn').disabled=!redo.length}
+// 되돌리기·다시 실행·초기화는 평면도 범위만: 평면도 관련 값 + 도배·장판·마루. 샷시·조명 등 집 전체 항목·가격·메모는 건드리지 않음
+const PLANK=['tpl','rooms','chk','ext','plan','f','opt','size','area'],PLANW=['wall','floor','maru'];
+function planSnap(){const o={};PLANK.forEach(k=>{if(k in cur)o[k]=cur[k]});o.whole={};PLANW.forEach(k=>{if(cur.whole?.[k])o.whole[k]=cur.whole[k]});return JSON.stringify(o)}
+function pushUndo(){undo.push(planSnap());if(undo.length>30)undo.shift();redo=[];histBtns()}
+function savePrices(){lsSave();if(db)db.doc('settings/prices2').set({prices}).catch(()=>toast('단가를 저장하지 못했어요'))}
+
+// 그리기
+const FILL={util:'url(#tile)',living:'#dcb17f',hall:'#dcb17f',kitchen:'#dcb17f',room:'#f1e2bb',other:'#f1e2bb',bath:'#d6ebf6',balcony:'url(#tile)',entry:'url(#chk)'};
+function svgPlan(){
+ const t=TPL[cur.tpl]||TPL['84-3'],[vx,vy,vw,vh]=t.vb,K=(KW=(vw+24)/654),rs=cur.rooms.filter(r=>r.r);
+ const rect=(p,i,c,x='')=>`<rect class="${c}" x="${+p[0]+i}" y="${+p[1]+i}" width="${Math.max(0,p[2]-2*i)}" height="${Math.max(0,p[3]-2*i)}"${x}/>`;
+ SNAP=mkSnap([...rs.flatMap(r=>partsOf(r.r)),...t.deco]);const deco0=t.deco.map(SNAP);EXTRA={};const deco=mergeGray([...deco0,...holes([...rs.flatMap(r=>SP(r.r)),...deco0])],rs);
+ const all=[...rs.flatMap(r=>PR(r)),...deco];
+ return `<svg viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="${esc(t.l)} 기본 평면도"><defs>
+ <linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7a258"/><stop offset=".55" stop-color="#d98a3e"/><stop offset="1" stop-color="#c46f2a"/></linearGradient>
+ <pattern id="wood" width="60" height="14" patternUnits="userSpaceOnUse"><rect width="60" height="14" fill="url(#wg)"/><path d="M0 13.5H60M22 0V7M48 7V14" stroke="#8a4a18" stroke-opacity=".18" stroke-width="1"/></pattern>
+ <pattern id="tile" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#f8e8cf"/><path d="M0 .5H16M.5 0V16" stroke="#d9bf98" stroke-width="1"/></pattern>
+ <pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#f2f2f2"/><rect width="8" height="8" fill="#d4d4d4"/><rect x="8" y="8" width="8" height="8" fill="#d4d4d4"/></pattern></defs>
+ <g fill="none" stroke="#1d1d1d" stroke-width="${8.5*K}" stroke-linejoin="miter">${all.map(p=>rect(p,0,'')).join('')}</g>
+ <g fill="#1d1d1d">${all.map(p=>rect(p,-2*K,'')).join('')}</g>
+ ${deco.map(p=>rect(p,0,'',' fill="#d3d3d3"')).join('')}
+ ${rs.map(r=>`<g data-r="${esc(r.id)}" class="rm">${PR(r).map(p=>rect(p,-K,'f',` fill="${extOn(r)?adjFill(r):FILL[r.type]||'#eee'}"`)).join('')}</g>`).join('')}
+ <g stroke="#3a3a3a" stroke-width="${2.5*K}" stroke-linecap="square" pointer-events="none">${thinLines([...rs.flatMap(r=>PR(r).map(p=>[p,r.type==='kitchen'||r.type==='living'||r.type==='hall'?'open':r.id])),...deco.map((p,i)=>[p,'d'+i])])}</g>
+ 
+ <g pointer-events="none">${extSeams()}</g>
+ ${rs.map(r=>{const ps=PR(r),c=`rm${isOn(r)?' sel':''}`;return`<g class="${c}" data-r="${esc(r.id)}">${ps.map(p=>rect(p,0,'ov')).join('')}</g>`}).join('')}</svg>`;
+}
+
+function renderPropSel(){
+ const list=[...props].sort((a,b)=>b.updated-a.updated);if(cur&&!props.includes(cur))list.unshift(cur);
+ $('#propSel').innerHTML=list.map(p=>`<option value="${esc(p.id)}"${p===cur?' selected':''}>${esc(nameOf(p)+(p.sample?' (예시)':''))}</option>`).join('');
+ $('#propName').textContent=cur?nameOf(cur)+(cur.sample?' (예시)':''):'';{const on=!!cur?.star;document.querySelectorAll('[data-starcur]').forEach(b=>{b.textContent=(on?'★':'☆')+(b.classList.contains('dk')?' 즐겨찾기':'');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+ $('#propSheet').innerHTML=list.map(p=>`<div class="pRow${p===cur?' cur':''}"><button class="pOpen" data-open="${esc(p.id)}" role="option" aria-selected="${p===cur}">${esc(nameOf(p)+(p.sample?' (예시)':''))}<small>${esc(new Date(p.updated||p.created||Date.now()).toLocaleDateString('ko-KR'))}${p.ho?' · '+esc(p.ho):''}</small></button><button class="pDel" data-del="${esc(p.id)}" aria-label="${esc(nameOf(p))} 삭제">삭제</button></div>`).join('');
+}
+const optTxt=(p=cur)=>{const o=p.opt||{},a=[];if(!sacOk(p))return'';if(o.sac)a.push(`★ 시에 ${o.sac}개`);return a.join(' · ')};
+// 금액 없는 참고 정보: 시에(시스템 에어컨) 개수. 합계엔 안 더함. 확장됨은 평면도에 보이니 뺌
+const refTxt=(p=cur)=>optTxt(p);
+function renderOpt(){let b=document.getElementById('optBox');if(!b){b=document.createElement('div');b.id='optBox';b.className='optBox';document.querySelector('.planW').append(b);
+ b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;pushUndo();const o=cur.opt={...(cur.opt||{})};const a=t.dataset.o;
+  if(a==='m')o.sac=Math.max(0,(o.sac||0)-1);else if(a==='p')o.sac=Math.min(5,(o.sac||0)+1);save();renderOpt()})}
+ b.hidden=!sacOk();if(b.hidden)return;const o=cur.opt||{};
+ b.innerHTML=`<div><b>시에</b><button data-o="m" aria-label="시스템 에어컨 줄이기">−</button><span>${o.sac??0}</span><button data-o="p" aria-label="시스템 에어컨 늘리기">+</button></div>`}
+function placeWq(){const el=document.getElementById('plan'),q=el&&el.querySelector('.wq');if(!q||planUrl(cur))return;const P=el.getBoundingClientRect();if(!P.width)return;
+ const pins=[...el.querySelectorAll('.pin')].map(e=>e.getBoundingClientRect()),rooms=[...el.querySelectorAll('svg g.rm[data-r] rect')].map(e=>e.getBoundingClientRect());
+ const qr=q.getBoundingClientRect(),w=qr.width,h=qr.height,c0x=qr.left+w/2,c0y=qr.top+h/2;
+ const hit=(cx,cy)=>pins.some(r=>!(cx+w/2+3<r.left||cx-w/2-3>r.right||cy+h/2+3<r.top||cy-h/2-3>r.bottom));
+ const inR=(x,y)=>rooms.some(r=>x>=r.left-1&&x<=r.right+1&&y>=r.top-1&&y<=r.bottom+1);
+ if(!hit(c0x,c0y))return;let best=null,bd=1e12;
+ for(let fy=.08;fy<=.92;fy+=.02)for(let fx=.08;fx<=.92;fx+=.02){const cx=P.left+P.width*fx,cy=P.top+P.height*fy;
+  if(cx-w/2<P.left||cx+w/2>P.right||cy-h/2<P.top||cy+h/2>P.bottom)continue;
+  if(![[cx-w/2,cy-h/2],[cx+w/2,cy-h/2],[cx-w/2,cy+h/2],[cx+w/2,cy+h/2]].every(([x,y])=>inR(x,y)))continue;
+  if(hit(cx,cy))continue;const d=(cx-c0x)**2+(cy-c0y)**2;if(d<bd){bd=d;best=[fx,fy]}}
+ if(best){q.style.left=best[0]*100+'%';q.style.top=best[1]*100+'%'}}
+addEventListener('resize',()=>{try{placeWq()}catch(e){}});
+function renderPlan(){renderOpt();requestAnimationFrame(()=>{try{placeWq()}catch(e){}});{const c=document.getElementById('cap4');if(c){const t=TPL[cur.tpl];c.hidden=!t?.nx||!!cur.plan;if(t?.nx)c.textContent=`${t.d}은 신축이 많아 발코니가 확장된 구조로 그렸어요`}}
+ const u=planUrl(cur),el=$('#plan');{const f=u?1:(TPL[cur.tpl]?.fs||1);el.style.width=(f*100)+'%';el.style.margin=f<1?'0 auto':''}if(!u&&moveMode)moveMode=false;$('#moveBtn').hidden=!u;$('#planDel').hidden=!u;$('#autoBtn').hidden=true;$('#moveBtn').classList.toggle('on',moveMode);el.classList.toggle('move',moveMode);
+ el.innerHTML=(u?`<img src="${esc(u)}" alt="평면도">`:svgPlan())+cur.rooms.filter(r=>r.type!=='all'&&r.type!=='hall').map(r=>{const it=canChk(r)?RI[r.type]:null,on=isOn(r),st=`left:${+r.x}%;top:${+r.y}%`;
+  return it?`<button class="pin${on?' on':''}" data-r="${esc(r.id)}" style="${st}" role="checkbox" aria-checked="${on}"><i class="bx" aria-hidden="true">${on?'✓':''}</i><span><b>${esc(r.name)}</b><small>${esc(it.n)}</small></span></button>`:(r.type==='balcony'?`<button class="pin lbl bal${extOn(r)?' ext':''}${!u&&r.r&&TPL[cur.tpl]&&!TPL[cur.tpl].lp?.[r.id]&&Math.max(...partsOf(r.r).map(p=>p[2]))/TPL[cur.tpl].vb[2]<.12?' nar':''}" data-r="${esc(r.id)}" style="${st}" aria-pressed="${extOn(r)}" aria-label="${esc(r.name)} 확장됨 표시">${esc(lblName(r))}</button>`:`<button class="pin lbl" data-r="${esc(r.id)}" style="${st}" tabindex="-1">${esc(r.name)}</button>`)}).join('')
+  +`<div class="wq"${(()=>{const t=TPL[cur.tpl];if(u||!t?.wq)return"";const v=t.vb;return` style="left:${(t.wq[0]-v[0])/v[2]*100}%;top:${(t.wq[1]-v[1])/v[3]*100}%"`})()} role="group" aria-label="집 전체 도배·장판·마루">${[['wall'],['floor','maru']].map(g=>`<div class="wqr">${g.map(id=>{const w=WH.find(x=>x.id===id),on=!!cur.whole[id];return`<button class="${on?'on':''}" data-wq="${id}" role="checkbox" aria-checked="${on}"><i class="bx" aria-hidden="true">${on?'✓':''}</i>${esc(w.n)}</button>`}).join('')}</div>`).join('')}</div>`;
+ requestAnimationFrame(fitPins);
+ $('#tplSel').innerHTML=(u?'<option value="" selected>올린 평면도 사용 중</option>':'')+Object.entries(TPL).filter(([k])=>tplOk(k)).map(([k,t])=>`<option value="${k}"${!u&&k===cur.tpl?' selected':''}>평면도: ${t.l}</option>`).join('');
+}
+function fitPins(){const el=$('#plan'),sv=el.querySelector('svg');if(!sv||!sv.clientWidth)return;const vb=sv.viewBox.baseVal,sc=sv.clientWidth/vb.width;
+ el.querySelectorAll('.pin[data-r]:not(.lbl)').forEach(p=>{const r=cur.rooms.find(x=>x.id===p.dataset.r);if(!r||!r.r)return;p.classList.remove('cmp','tiny');p.style.maxWidth='';
+  const cx=p.offsetLeft,cy=p.offsetTop,rs=PR(r).map(a=>[(a[0]-vb.x)*sc,(a[1]-vb.y)*sc,a[2]*sc,a[3]*sc]);if(!rs.length)return;
+  const R=rs.find(a=>cx>=a[0]&&cx<=a[0]+a[2]&&cy>=a[1]&&cy<=a[1]+a[3])||[...rs].sort((a,b)=>b[2]*b[3]-a[2]*a[3])[0];
+  const W=R[2]-4,H=R[3]-4,big=()=>p.offsetWidth>W||p.offsetHeight>H;
+  if(big()){p.classList.add('cmp');if(big()){p.classList.add('tiny');p.style.maxWidth=Math.max(40,W)+'px'}}})}
+addEventListener('resize',()=>requestAnimationFrame(fitPins));
+function renderPanel(){
+ $('#sz20').classList.toggle('on',cur.size==20);$('#sz30').classList.toggle('on',cur.size!=20);
+ $('#pre').innerHTML=PRE.map((p,i)=>`<button data-pre="${i}" class="${preOn(i)?'on':''}" aria-pressed="${preOn(i)}">${esc(p[0])}</button>`).join('');
+ const whL=w=>`<label class="ck"><input type="checkbox" data-w="${w.id}"${cur.whole[w.id]?' checked':''}><span>${esc(w.n)}${w.s?`<small>${esc(w.s)}</small>`:''}</span><b>${esc(man(price(w.id)))}</b></label>`;
+ $('#whole').innerHTML=WH.filter(w=>!PLANW.includes(w.id)).map(w=>`<label class="ck"><input type="checkbox" data-w="${w.id}"${cur.whole[w.id]?' checked':''}><span>${esc(w.n)}${w.s?`<small>${esc(w.s)}</small>`:''}</span><b>${esc(man(price(w.id)))}</b></label>`).join('');
+ const rs=cur.rooms.filter(r=>canChk(r));
+ $('#roomList').innerHTML=WH.filter(w=>PLANW.includes(w.id)).map(whL).join('')+rs.map(r=>`<label class="ck"><input type="checkbox" data-rc="${esc(r.id)}"${isOn(r)?' checked':''}><span>${esc(r.name)}<small>${esc(RI[r.type].n)}</small></span><b>${esc(man(price(RI[r.type].id)))}</b></label>`).join('');
+ $('#tot').textContent=man(total());$('#mtot').textContent=man(total());
+ const iv=invOf();$('#inv').innerHTML=cur.price?`<div class="ir"><span>투자금 <small>매매 ${esc(eok(cur.price))}${cur.jeon?` − 전세 ${esc(eok(cur.jeon))}`:''}</small></span><b>${esc(man(iv))}</b></div><div class="ir big"><span>총 투자금 <small>투자금+수리비</small></span><b>${esc(man(iv+total()))}</b></div>`:'';
+ {const w=WH.filter(x=>cur.whole[x.id]&&!PLANW.includes(x.id)),pw=WH.filter(x=>cur.whole[x.id]&&PLANW.includes(x.id)),wr=cur.rooms.filter(r=>RI[r.type]&&isOn(r));
+  $('#sumWhole').textContent=w.length?`${w.length}개 · ${man(w.reduce((a,x)=>a+price(x.id),0))}`:'';
+  const rn=wr.length+pw.length;$('#sumRoom').textContent=rn?`${rn}개 · ${man(wr.reduce((a,r)=>a+price(RI[r.type].id),0)+pw.reduce((a,x)=>a+price(x.id),0))}`:''}
+}
+function renderPrices(){
+ $('#ptable').innerHTML=[...Object.entries(RI).map(([t,i])=>[i,RIW[t]]),...WH.map(w=>[w,w.s||'집 전체'])].map(([i,w])=>`<tr><td>${esc(i.n)}</td><td class="muted">${esc(w)}</td>${[0,1].map(k=>`<td class="n"><input type="number" min="0" step="10" data-gp="${i.id}" data-k="${k}" value="${esc(prices[i.id]?.[k]??i.p[k])}" aria-label="${esc(i.n)} ${k?30:20}평대"></td>`).join('')}</tr>`).join('');
+}
+function render(){renderPropSel();renderLoc();$('#pHo').value=cur.ho||'';wonShow($('#pPrice'),cur.price);wonShow($('#pJeon'),cur.jeon);showInv();if(cur.memo&&!cur.note){cur.note=cur.memo;cur.memo=''}$('#pMemo').value=cur.memo||'';$('#pNote').value=cur.note||'';renderSum();renderPlan();renderPanel();renderPrices();updLoc()}
+function refresh(){renderPlan();renderPanel();updLoc()}
+let locFor=null;
+function updLoc(){if(!cur)return;const l=cur.loc||{},t=TPL[cur.tpl];const nm=(l.n||'').replace(/\([^)]*\)$/,'');
+ const st=t?`${t.h} · 방${t.rooms.filter(r=>r[2]==='room').length} · 화${t.b} · ${t.y==='t'?'타워형':t.y+'베이'}`:'';
+ const u=cur.plan;$('#locSum').innerHTML=nm?`${esc([l.g,nm].filter(Boolean).join(' '))}${cur.area?' '+esc(cur.area)+'㎡':''}<small>${u?'올린 평면도':esc(st)}</small>`:'단지·평형·구조 고르기<small>눌러서 펼치기</small>';
+ if(locFor!==cur.id){locFor=cur.id;$('#locFold').open=!l.c}}
+$('#locFold').addEventListener('change',()=>setTimeout(updLoc,0));$('#locFold').addEventListener('click',e=>{if(e.target.closest('button,li,[role=option]'))setTimeout(updLoc,50)});
+function openProp(p){cur=migrate(p);undo=[];redo=[];histBtns();moveMode=false;$('#moveBtn').classList.remove('on');$('#moveBtn').textContent='이름표 옮기기';render();lsSave()}
+const extOn=(r,p=cur)=>r.type==='balcony'&&!!p.ext?.[r.id];
+const lblName=(r,p=cur)=>extOn(r,p)?'✓ 확장됨':r.name;
+function adjInfo(r){if('adj' in r&&!r.r){const o=cur.rooms.find(x=>x.id===r.adj);return o?{o,L:1,segs:[],seg:null,fill:FILL[o.type]}:null}if(!r.r)return null;const A=PR(r);const ov=(a1,a2,b1,b2)=>Math.min(a2,b2)-Math.max(a1,b1);const by=new Map();
+ for(const o of cur.rooms){if(o===r||!o.r||(r.adj&&o.id!==r.adj)||o.type==='balcony'||o.type==='entry'||o.type==='bath')continue;for(const B of PR(o))for(const a of A){let seg=null,L=0;
+  if(Math.abs(a[1]+a[3]-B[1])<5||Math.abs(B[1]+B[3]-a[1])<5){L=ov(a[0],a[0]+a[2],B[0],B[0]+B[2]);const y=Math.abs(a[1]+a[3]-B[1])<5?B[1]:a[1];if(L>4)seg=[Math.max(a[0],B[0]),y,Math.max(a[0],B[0])+L,y]}
+  else if(Math.abs(a[0]+a[2]-B[0])<5||Math.abs(B[0]+B[2]-a[0])<5){L=ov(a[1],a[1]+a[3],B[1],B[1]+B[3]);const x=Math.abs(a[0]+a[2]-B[0])<5?B[0]:a[0];if(L>4)seg=[x,Math.max(a[1],B[1]),x,Math.max(a[1],B[1])+L]}
+  if(seg){const e=by.get(o)||{L:0,segs:[],fill:FILL[o.type],o};e.L+=L;e.segs.push(seg);by.set(o,e)}}}
+ let best=null;for(const e of by.values())if(!best||e.L>best.L)best=e;if(!best)return null;
+ const sg=best.segs.map(q=>q[1]===q[3]?['h',q[1],q[0],q[2]]:['v',q[0],q[1],q[3]]).sort((p,q)=>p[0]<q[0]?-1:p[0]>q[0]?1:p[1]-q[1]||p[2]-q[2]),m=[];
+ for(const q of sg){const l=m[m.length-1];if(l&&l[0]===q[0]&&Math.abs(l[1]-q[1])<1&&q[2]<=l[3]+1)l[3]=Math.max(l[3],q[3]);else m.push([...q])}
+ best.segs=m.map(([o,c,u,v])=>o==='h'?[u,c,v,c]:[c,u,c,v]);best.seg=best.segs[0];return best}
+function adjFill(r){return adjInfo(r)?.fill||FILL.room}
+function extSeams(){return cur.rooms.filter(r=>extOn(r)&&r.r).map(r=>{const a=adjInfo(r);if(!a)return'';return a.segs.map(([x1,y1,x2,y2])=>{const h=y1===y2,e1=1.6*KW,e2=1.6*KW;
+ const c=h?`<rect x="${x1+e1}" y="${y1-9*KW}" width="${Math.max(0,x2-x1-e1-e2)}" height="${18*KW}" fill="${a.fill}"/>`:`<rect x="${x1-9*KW}" y="${y1+e1}" width="${18*KW}" height="${Math.max(0,y2-y1-e1-e2)}" fill="${a.fill}"/>`;
+ return c+`<line x1="${h?x1+e1:x1}" y1="${h?y1:y1+e1}" x2="${h?x2-e2:x2}" y2="${h?y2:y2-e2}" stroke="#000" stroke-opacity=".2" stroke-width="${2*KW}" stroke-dasharray="${5*KW} ${4*KW}"/>`}).join('')}).join('')}
+function toggleRoom(id){const r=cur.rooms.find(x=>x.id===id);if(r&&r.type==='balcony'){pushUndo();cur.ext={...(cur.ext||{})};let un='';if(cur.ext[id])delete cur.ext[id];else{cur.ext[id]=true;const o=adjInfo(r)?.o;if(o&&EXT_T[o.type]&&cur.chk[o.id]){cur.chk={...cur.chk};delete cur.chk[o.id];un=` (${o.name} 확장 체크는 풀었어요)`}}save();refresh();toast((cur.ext[id]?`${r.name}: 확장됨으로 표시했어요`:`${r.name}: 확장 표시를 지웠어요`)+un);return}if(!r||!RI[r.type])return;pushUndo();cur.chk[id]=!cur.chk[id];if(!cur.chk[id])delete cur.chk[id];
+ else if(EXT_T[r.type]&&cur.ext){const bs=extBy(r);if(bs.length){cur.ext={...cur.ext};bs.forEach(b=>delete cur.ext[b.id]);toast(`${bs.map(b=>b.name).join(', ')} 확장됨 표시를 풀었어요`)}}
+ save();refresh()}
+const EXT_T={room:1,living:1};
+const extBy=r=>cur.ext?cur.rooms.filter(b=>b.type==='balcony'&&cur.ext[b.id]&&adjInfo(b)?.o===r):[];
+
+// 이벤트
+$('#propSel').addEventListener('change',e=>{const p=props.find(x=>x.id===e.target.value);if(p)openProp(p)});
+$('#newBtn').addEventListener('click',()=>{const p=newProp('',cur?.tpl||'84-3');openProp(p);save(p);$('#locFold').open=true;$('#qApt').focus();toast('새 집을 만들었어요. 단지를 검색해 주세요')});
+$('#dupBtn').addEventListener('click',()=>{const p=JSON.parse(JSON.stringify(cur));p.id=uid();p.created=Date.now();delete p.star;p.sample=false;p.ho='';delete p.price;delete p.jeon;p.chk={};p.whole={};openProp(p);save(p);toast('평면도는 그대로, 체크는 비운 채로 복제했어요')});
+let delArm=0;
+function delProp(id){const wasCur=cur?.id===id;props=props.filter(p=>p.id!==id);if(db)db.doc('props/'+id).delete().catch(()=>{});lsSave();if(wasCur)openProp([...props].sort((a,b)=>b.updated-a.updated)[0]||blankProp());else renderPropSel();if(typeof renderList==='function')try{renderList()}catch(e){}toast('삭제했어요')}
+$('#delBtn').addEventListener('click',e=>{if(Date.now()-delArm>3000){delArm=Date.now();e.target.textContent='한 번 더 누르면 삭제';setTimeout(()=>e.target.textContent='삭제',3000);return}
+ delArm=0;e.target.textContent='삭제';delProp(cur.id)});
+const sheetOpen=o=>{$('#propSheet').hidden=!o;$('#propBtn').setAttribute('aria-expanded',o)};
+$('#propBtn').addEventListener('click',e=>{e.stopPropagation();sheetOpen($('#propSheet').hidden)});
+$('#propSheet').addEventListener('click',e=>{e.stopPropagation();const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');
+ if(o){const p=props.find(x=>x.id===o.dataset.open)||(cur?.id===o.dataset.open?cur:null);sheetOpen(false);if(p&&p!==cur)openProp(p);return}
+ if(d){if(!d.classList.contains('arm')){d.classList.add('arm');d.textContent='정말?';setTimeout(()=>{if(d.isConnected){d.classList.remove('arm');d.textContent='삭제'}},3000);return}delProp(d.dataset.del)}});
+document.addEventListener('click',()=>{if(!$('#propSheet').hidden)sheetOpen(false)});
+$('#pHo').addEventListener('input',e=>{cur.ho=e.target.value;save()});
+const eok=v=>{if(!v)return'';const a=Math.abs(v),sg=v<0?'-':'';if(a<10000)return sg+a.toLocaleString('ko-KR')+'만';return sg+(+(a/10000).toFixed(2))+'억'};
+const wonShow=(el,v)=>{el.value=document.activeElement===el?(v||''):eok(v)};
+function showInv(){$('#pInv').value=eok(invOf())}
+for(const [id,k] of [['#pPrice','price'],['#pJeon','jeon']]){const el=$(id);el.addEventListener('focus',()=>{el.value=cur[k]||''});el.addEventListener('blur',()=>wonShow(el,cur[k]))}
+$('#pPrice').addEventListener('input',e=>{const v=+e.target.value.replace(/[^0-9]/g,'')||0;if(v)cur.price=v;else delete cur.price;save();showInv();renderPanel()});
+$('#pJeon').addEventListener('input',e=>{const v=+e.target.value.replace(/[^0-9]/g,'')||0;if(v)cur.jeon=v;else delete cur.jeon;save();showInv();renderPanel()});
+$('#pMemo').addEventListener('input',e=>{cur.memo=e.target.value;save()});
+$('#pNote').addEventListener('input',e=>{cur.note=e.target.value;save()});
+let sample=null,sampleImg=false;
+function renderSum(){const t=cur.noteSum||'';$('#sumBox').hidden=!t;$('#sumText').textContent=t;$('#sumHint').textContent=t?'요약 이미지에는 요약이 들어가요':'요약 이미지에는 메모가 그대로 들어가요'}
+$('#sumDel').addEventListener('click',()=>{delete cur.noteSum;save();renderSum()});
+$('#sumBtn').addEventListener('click',async e=>{const n=(cur.note||'').trim();if(!n){toast('메모를 먼저 적어주세요');return}if(!sample)return;const b=e.currentTarget;b.disabled=true;b.textContent='요약 중…';
+ try{const r=await sample(`부동산 투자자가 집을 보고(임장) 적은 메모야. 수리·상태 판단에 중요한 것만 골라 한국어로 최대 3줄 요약해줘. 각 줄은 '- '로 시작하고 25자 이내, 명사형으로 짧게. 메모에 없는 내용은 만들지 마. 요약만 출력해.\n\n메모:\n${n}`,{modelTier:'default'});
+  cur.noteSum=(r.text||'').trim().split('\n').filter(Boolean).slice(0,3).join('\n');save();renderSum();toast('요약했어요')}
+ catch(err){toast(err&&err.code==='rate_limited'?'잠시 후 다시 해주세요':'요약하지 못했어요');if(err&&err.code==='not_granted')b.hidden=true}
+ finally{b.disabled=false;b.textContent='메모 요약'}});
+if(window.claude?.use)claude.use('sample').then(async s=>{if(s){sample=s;try{sampleImg=!!(await s.limits()).images}catch(e){}try{renderPlan()}catch(e){}$('#sumBtn').hidden=true}}).catch(()=>{});
+$('#tabCheck').addEventListener('click',()=>tab(0));$('#tabPrice').addEventListener('click',()=>tab(1));$('#tabList').addEventListener('click',()=>tab(2));
+function tab(i){$('.info').hidden=i!==0;$('#mbar').style.visibility=i===0?'':'hidden';['#viewCheck','#viewPrice','#viewList'].forEach((v,k)=>$(v).hidden=k!==i);['#tabCheck','#tabPrice','#tabList'].forEach((v,k)=>$(v).setAttribute('aria-selected',k===i));if(i===0)refresh();if(i===2)renderList();scrollTo(0,0)}
+const dstr=t=>{const d=new Date(t);return`${d.getMonth()+1}월 ${d.getDate()}일`};
+let starOnly=false;
+function renderList(){
+ const list=[...props].filter(p=>!starOnly||p.star).sort((a,b)=>(b.created||b.updated)-(a.created||a.updated));$('#listCnt').textContent=list.length?`${list.length}채`:'';
+ if(!list.length){$('#cards').innerHTML=starOnly?'<p class="muted">별표한 집이 없어요.</p>':'<p class="muted">아직 저장한 집이 없어요. "+ 새 집"으로 시작하세요.</p>';return}
+ let html='',last='';
+ for(const p of list){const day=dstr(p.created||p.updated);if(day!==last){html+=`<h3>${esc(day)}</h3>`;last=day}
+  const t=total(p),pr=+p.price||0,iv=invOf(p),L=lines(p);
+  html+=`<div class="cardW"><button class="card${p===cur?' cur':''}" data-pid="${esc(p.id)}"><span class="cn">${esc(nameOf(p))}</span>
+  <span class="cm">${L.length?esc(L.map(l=>l[0]).slice(0,6).join(', ')+(L.length>6?` 외 ${L.length-6}개`:'')):'체크한 항목 없음'}${p.memo?' · '+esc(p.memo):''}</span>
+  <span class="cv"><span>수리비 <b>${esc(man(t))}</b></span>${pr?`<span>투자금 ${esc(man(iv))}</span><span>총 <b>${esc(man(iv+t))}</b></span>`:''}</span></button><button class="star cStar${p.star?' on':''}" data-cstar="${esc(p.id)}" aria-pressed="${!!p.star}" aria-label="${esc(nameOf(p))} 즐겨찾기">${p.star?'★':'☆'}</button><button class="cDel" data-cdel="${esc(p.id)}" aria-label="${esc(nameOf(p))} 삭제">삭제</button></div>`}
+ $('#cards').innerHTML=html}
+$('#cards').addEventListener('click',e=>{const st=e.target.closest('[data-cstar]');if(st){const p=props.find(q=>q.id===st.dataset.cstar);if(p){p.star=!p.star;if(!p.star)delete p.star;save(p);renderList();renderPropSel()}return}const x=e.target.closest('[data-cdel]');if(x){if(!x.classList.contains('arm')){x.classList.add('arm');x.textContent='정말?';setTimeout(()=>{if(x.isConnected){x.classList.remove('arm');x.textContent='삭제'}},3000);return}delProp(x.dataset.cdel);return}const b=e.target.closest('[data-pid]');if(!b)return;const p=props.find(x=>x.id===b.dataset.pid);if(p){openProp(p);tab(0)}});
+document.querySelectorAll('[data-starcur]').forEach(b=>b.addEventListener('click',()=>{if(!cur)return;cur.star=!cur.star;if(!cur.star)delete cur.star;save();renderPropSel();try{renderList()}catch(e){}toast(cur.star?'즐겨찾기에 넣었어요':'즐겨찾기에서 뺐어요')}));
+$('#starOnly').addEventListener('click',e=>{starOnly=!starOnly;e.currentTarget.classList.toggle('on',starOnly);e.currentTarget.setAttribute('aria-pressed',starOnly);renderList()});
+$('#listNew').addEventListener('click',()=>{tab(0);$('#newBtn').click()});
+$('#sz20').addEventListener('click',()=>{pushUndo();cur.size=20;save();refresh()});
+$('#sz30').addEventListener('click',()=>{pushUndo();cur.size=30;save();refresh()});
+function applyTpl(k){if(!TPL[k])return;pushUndo();const d=defRooms(k),prev=cur.tpl;const keep=new Set(d.map(r=>r.id));
+ for(const id in cur.chk)if(!keep.has(id))delete cur.chk[id];for(const id in cur.ext||{})if(!keep.has(id))delete cur.ext[id];cur.rooms=d;if(prev!==k&&!sacOk({...cur,tpl:k}))delete cur.opt;cur.tpl=k;cur.plan=null;if(prev!==k&&TPL[prev]?.dx&&cur.ext){cur.ext={...cur.ext};TPL[prev].dx.forEach(i=>delete cur.ext[i])}if(TPL[k].dx&&prev!==k){cur.ext={...(cur.ext||{})};TPL[k].dx.forEach(i=>{const r=d.find(x=>x.id===i);if(!r)return;cur.ext[i]=true;const o=adjInfo(r)?.o;if(o&&cur.chk[o.id])delete cur.chk[o.id]})}cur.size=TPL[k].ex<70?20:30;save();refresh();renderLoc();toast(TPL[k].l+' 평면도로 바꿨어요');applyLib()}
+$('#tplSel').addEventListener('change',e=>applyTpl(e.target.value));
+$('#moveBtn').addEventListener('click',e=>{moveMode=!moveMode;e.target.classList.toggle('on',moveMode);e.target.textContent=moveMode?'이름표 옮기기 완료':'이름표 옮기기';if(!moveMode)savePlanLib();renderPlan();if(moveMode)toast('이름표를 끌어서 실제 방 위치에 놓아주세요')});
+function restore(s){const p=JSON.parse(s);PLANK.forEach(k=>{if(k in p)cur[k]=p[k];else delete cur[k]});const w={...(cur.whole||{})};PLANW.forEach(k=>delete w[k]);cur.whole={...w,...(p.whole||{})};histBtns();save();render()}
+$('#undoBtn').addEventListener('click',()=>{const s=undo.pop();if(!s)return;redo.push(planSnap());restore(s);toast('되돌렸어요')});
+$('#redoBtn').addEventListener('click',()=>{const s=redo.pop();if(!s)return;undo.push(planSnap());restore(s);toast('다시 실행했어요')});
+const plan=$('#plan');
+plan.addEventListener('click',e=>{if(moveMode||drag)return;const q=e.target.closest('[data-wq]');if(q){const id=q.dataset.wq;pushUndo();if(cur.whole[id])delete cur.whole[id];else cur.whole[id]=true;save();refresh();return}const t=e.target.closest('[data-r]');if(t)toggleRoom(t.dataset.r)});
+plan.addEventListener('pointerdown',e=>{const p=e.target.closest('.pin');if(!p||!moveMode)return;e.preventDefault();pushUndo();drag={id:p.dataset.r,el:p,moved:false};p.setPointerCapture(e.pointerId)});
+plan.addEventListener('pointermove',e=>{if(!drag)return;const b=plan.getBoundingClientRect(),r=cur.rooms.find(x=>x.id===drag.id);r.x=Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100));r.y=Math.max(0,Math.min(100,(e.clientY-b.top)/b.height*100));drag.el.style.left=r.x+'%';drag.el.style.top=r.y+'%';drag.moved=true});
+plan.addEventListener('pointerup',()=>{if(!drag)return;if(drag.moved){save();savePlanLib()}else undo.pop();setTimeout(()=>drag=null,0)});
+$('#pre').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;const [n,ids,full]=PRE[+b.dataset.pre];pushUndo();
+ if(preOn(+b.dataset.pre)){cur.whole={};if(full)for(const r of cur.rooms){const t=r.type;if(t==='bath'||t==='kitchen'||t==='entry'||t==='living'||r.id==='r2')delete cur.chk[r.id]}save();refresh();toast(n+' 선택을 풀었어요');return}
+ cur.whole={};ids.forEach(i=>cur.whole[i]=true);
+ if(full){let ext=false;for(const r of cur.rooms){const t=r.type;if(t==='bath'||t==='kitchen'||t==='entry'||(t==='living'&&!extBy(r).length))cur.chk[r.id]=true;if(t==='room'&&r.id==='r2'&&!ext&&!extBy(r).length){cur.chk[r.id]=true;ext=true}}}
+ save();refresh();toast(n+'로 골랐어요'+(full?'. 욕실·주방·현관·거실 확장·작은방 1 확장도 체크했어요':''))});
+document.querySelector('.panel').addEventListener('change',e=>{const t=e.target;if(t.dataset.w){if(PLANW.includes(t.dataset.w))pushUndo();if(t.checked)cur.whole[t.dataset.w]=true;else delete cur.whole[t.dataset.w];save();refresh()}else if(t.dataset.rc){toggleRoom(t.dataset.rc)}});
+let clrArm=0;
+$('#resetBtn').addEventListener('click',()=>{const PW=PLANW,w=cur.whole||{};if(!Object.keys(cur.chk||{}).length&&!PW.some(k=>w[k])){toast('평면도에 체크된 게 없어요');return}pushUndo();cur.chk={};cur.whole={...w};PW.forEach(k=>delete cur.whole[k]);save();refresh();toast('평면도 체크를 초기화했어요. ← 되돌리기로 살릴 수 있어요')});
+$('#clearBtn').addEventListener('click',e=>{if(Date.now()-clrArm>3000){clrArm=Date.now();e.target.textContent='한 번 더 누르면 해제';setTimeout(()=>e.target.textContent='전체 해제',3000);return}pushUndo();cur.chk={};cur.whole={};save();refresh();e.target.textContent='전체 해제';toast('모두 해제했어요. 평면도 체크는 되돌리기로 살릴 수 있어요')});
+$('#copyBtn').addEventListener('click',async()=>{const L=lines(),pr=+cur.price||0,je=+cur.jeon||0,P=[];if(pr)P.push(`매매: ${man(pr)}`);if(je)P.push(`전세: ${man(je)}`);if(pr)P.push(`투자금: ${man(invOf(cur))}`);const s=`[${cur.name||'수리비'}] ${cur.size}평대${cur.memo?'\n메모: '+cur.memo:''}${P.length?'\n'+P.join('\n'):''}\n\n${L.map(l=>`- ${l[0]}: ${man(l[1])}`).join('\n')}\n합계: ${man(total())}${pr?`\n\n총 투자금(수리비 포함): ${man(invOf(cur)+total())}`:''}`;try{await navigator.clipboard.writeText(s);toast('내역을 복사했어요')}catch(_){toast('복사가 막혀 있어요')}});
+$('#ptable').addEventListener('input',e=>{const id=e.target.dataset.gp;if(!id)return;const k=+e.target.dataset.k;const v=e.target.value===''?DEF[id][k]:+e.target.value;const a=[...(prices[id]||DEF[id])];a[k]=v;if(a[0]==DEF[id][0]&&a[1]==DEF[id][1])delete prices[id];else prices[id]=a;clearTimeout(timers._p);timers._p=setTimeout(savePrices,600)});
+$('#resetPrices').addEventListener('click',()=>{prices={};savePrices();renderPrices();toast('처음 값으로 되돌렸어요')});
+
+async function autoLabels(){
+ const u=planUrl(cur),b=$('#autoBtn');if(!u||!sample||b.disabled)return;b.disabled=true;b.textContent='이름표 자동 맞추는 중…';
+ try{const blob=await (await fetch(u)).blob();
+  const P=`첨부 이미지는 한국 아파트 평면도야. 공간마다 하나씩, 그 공간 한가운데 위치를 이미지 왼쪽 위 기준 백분율(x: 가로 0~100, y: 세로 0~100)로 알려줘.
+type은 다음 중 하나: living(거실), kitchen(주방·식당), bath(욕실·화장실), entry(현관), room(침실·방·안방·드레스룸 아닌 방), balcony(발코니·베란다·다용도실·실외기실), other(드레스룸·팬트리·알파룸·복도 등).
+- 거실과 주방이 붙어 있어도 각각 따로 써줘.
+- 방이 여러 개면 가장 큰 방에 master:true.
+- 욕실이 2개면 안방 쪽(안방 안이나 바로 옆) 욕실에 master:true.
+- balcony는 near에 맞닿은 방·거실·주방의 번호(0부터 센 배열 순서)를 써줘. 없으면 null.
+- 글자가 있으면 글자 위치보다 그 공간의 한가운데를 써줘.
+JSON 배열만 출력해. 형식: [{"type":"living","x":50,"y":60},{"type":"room","x":20,"y":30,"master":true},{"type":"balcony","x":50,"y":92,"near":0}]`;
+  const arr=await sample.json(P,{images:[blob],modelTier:'default'});
+  if(!Array.isArray(arr)||!arr.length)throw new Error('empty');
+  const T={living:1,kitchen:1,bath:1,entry:1,room:1,balcony:1,other:1},cl=v=>Math.max(2,Math.min(98,+v||50));
+  const it=arr.filter(a=>a&&T[a.type]).map((a,i)=>({...a,i,x:cl(a.x),y:cl(a.y)}));
+  const rooms=[],byI={},n={liv:0,kit:0,ent:0,oth:0};
+  const add=(a,id,name)=>{const r={id,name,type:a.type,m2:0,r:null,x:a.x,y:a.y};rooms.push(r);byI[a.i]=r;return r};
+  for(const a of it.filter(a=>a.type==='living'))add(a,n.liv++?'liv'+n.liv:'liv','거실');
+  for(const a of it.filter(a=>a.type==='kitchen'))add(a,n.kit++?'kit'+n.kit:'kit','주방·식당');
+  for(const a of it.filter(a=>a.type==='entry'))add(a,n.ent++?'ent'+n.ent:'ent','현관');
+  const bs=it.filter(a=>a.type==='bath').sort((p,q)=>(q.master?1:0)-(p.master?1:0));
+  if(bs.length===1)add(bs[0],'bath','욕실');else{const m=bs.shift();if(m)add(m,'mbath','안방 욕실');bs.forEach((a,k)=>add(a,k?'bath'+(k+1):'bath',k?'욕실 '+(k+1):'공용 욕실'))}
+  const rs=it.filter(a=>a.type==='room').sort((p,q)=>(q.master?1:0)-(p.master?1:0));
+  rs.forEach((a,k)=>k?add(a,'r'+(k+1),rs.length>2?'작은방 '+k:'작은방'):add(a,'mb','안방'));
+  let bk=0;for(const a of it.filter(a=>a.type==='balcony')){const o=byI[a.near];const r=add(a,'b'+(++bk),o?o.name.split('·')[0].replace(/ /g,'')+' 발코니':'발코니');if(o&&(o.type==='room'||o.type==='living'||o.type==='kitchen'))r.adj=o.id}
+  if(!rooms.some(r=>r.type!=='balcony'&&r.type!=='other'))throw new Error('none');
+  const al=cur.rooms.find(r=>r.type==='all');if(al)rooms.unshift(al);pushUndo();const keep=new Set(rooms.map(r=>r.id));for(const id in cur.chk)if(!keep.has(id))delete cur.chk[id];for(const id in cur.ext||{})if(!keep.has(id))delete cur.ext[id];
+  cur.rooms=rooms;save();savePlanLib();refresh();toast('이름표를 맞췄어요. 어긋난 건 끌어서 옮기고 "이름표 옮기기 완료"를 눌러주세요')
+ }catch(e){console.warn(e);toast(e?.code==='rate_limited'?'잠시 뒤에 다시 눌러 주세요':e?.code==='not_granted'?'AI 사용이 허용되지 않았어요':'평면도를 읽지 못했어요. "이름표 옮기기"로 맞춰 주세요')}
+ b.disabled=false;b.textContent='이름표 자동 맞추기';setMove(true)}
+function setMove(on){moveMode=on;$('#moveBtn').classList.toggle('on',on);$('#moveBtn').textContent=on?'이름표 옮기기 완료':'이름표 옮기기';renderPlan()}
+$('#autoBtn').addEventListener('click',autoLabels);
+let pdArm=0;$('#planDel').addEventListener('click',e=>{const b=e.currentTarget;if(Date.now()-pdArm>3000){pdArm=Date.now();b.textContent='한 번 더 누르면 지워요';setTimeout(()=>{b.textContent='올린 평면도 지우기'},3000);return}pdArm=0;b.textContent='올린 평면도 지우기';
+ for(const k of [libKey(cur),libOld(cur)]){if(k&&LIB[k]&&(k===libKey(cur)||LIB[k].tpl===cur.tpl)){delete LIB[k];try{localStorage.setItem('repaircalc.lib',JSON.stringify(LIB))}catch(_){}if(db)db.doc('plans/'+k).delete().catch(()=>{})}}
+ pushUndo();const d=defRooms(TPL[cur.tpl]?cur.tpl:'84-3'),keep=new Set(d.map(r=>r.id));for(const id in cur.chk)if(!keep.has(id))delete cur.chk[id];for(const id in cur.ext||{})if(!keep.has(id))delete cur.ext[id];
+ cur.plan=null;cur.rooms=d;moveMode=false;$('#moveBtn').textContent='이름표 옮기기';save();refresh();renderLoc();toast(libKey(cur)?'올린 평면도를 지웠어요. 이 단지·평형·구조도 이제 기본 평면도로 떠요':'올린 평면도를 지웠어요')});
+async function setPlanFile(f){
+ if(!f||!/^image\//.test(f.type)){toast('이미지 파일만 올릴 수 있어요');return}
+ toast('평면도를 올리는 중…');
+ try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)});
+  const fit=m=>{const s=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c};
+  pushUndo();let done=false;
+  if(assets){try{const c=fit(1800);const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));const a=await assets.upload(b);cur.plan={asset:a.id};done=true}catch(e){console.warn(e)}}
+  if(!done)cur.plan={data:fit(1100).toDataURL('image/jpeg',.82)};
+  save();savePlanLib();moveMode=false;$('#moveBtn').classList.remove('on');$('#moveBtn').textContent='이름표 옮기기';renderPlan();if(sampleImg){toast('이름표 자동 맞추는 중…');autoLabels()}else{setMove(true);toast('올렸어요. 이름표를 끌어서 실제 방 위치에 맞춰주세요')}
+ }catch(e){toast('이미지를 읽지 못했어요')}
+}
+$('#file').addEventListener('change',e=>{setPlanFile(e.target.files[0]);e.target.value=''});
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'))?.getAsFile();if(f){e.preventDefault();setPlanFile(f)}});
+plan.addEventListener('dragover',e=>{e.preventDefault();plan.classList.add('drop')});
+plan.addEventListener('dragleave',()=>plan.classList.remove('drop'));
+plan.addEventListener('drop',e=>{e.preventDefault();plan.classList.remove('drop');setPlanFile(e.dataTransfer.files[0])});
+
+// 지역 › 구 › 동 › 단지 › 평형 (국토교통부 공동주택 단지 목록: 서울·인천·경기)
+let IDX=null;const SIDO=['서울특별시','경기도','인천광역시','부산광역시','대구광역시','대전광역시','울산광역시','전남광주통합특별시','세종특별자치시','강원특별자치도','충청북도','충청남도','전북특별자치도','경상북도','경상남도','제주특별자치도'];
+const ko=(a,b)=>a.localeCompare(b,'ko');
+function nameOf(p){if(p.loc?.n){const t=TPL[p.tpl];return[p.loc.g,p.loc.n.replace(/\(.*?\)|아파트$/g,'').trim(),p.area?p.area+'㎡':t?t.l.split(' ')[0]:'',p.ho||''].filter(Boolean).join(' ')}return p.name||'이름 없는 집'}
+fetch('apts.json').then(r=>r.json()).then(d=>{IDX={};for(const a of d){const [c,n,s,g,dn,z,r,y,hl,hh]=a.map(x=>x==null?'':String(x));((IDX[s]??={})[g]??={})[dn]??=[];IDX[s][g][dn].push({c,n,z:z?z.split(',').map(Number):[],r,y:+y||0,hl,hh:+hh||0})}renderLoc()}).catch(()=>toast('단지 목록을 불러오지 못했어요'));
+const opts=(list,v,ph)=>`<option value="">${ph}</option>`+list.map(x=>`<option value="${esc(x[0])}"${x[0]===v?' selected':''}>${esc(x[1])}</option>`).join('');
+function renderLoc(){
+ const L=cur.loc||{};const ready=!!IDX;
+ for(const id of['sSido','sGu','sDong','sApt'])$('#'+id).disabled=!ready;
+ if(!ready){for(const id of['sSido','sGu','sDong','sApt'])$('#'+id).innerHTML='<option>불러오는 중…</option>'}
+ else{
+  $('#sSido').innerHTML=opts(SIDO.map(x=>[x,x]),L.s,'선택');
+  const G=L.s?IDX[L.s]||{}:{};$('#sGu').innerHTML=opts(Object.keys(G).sort(ko).map(x=>[x,x]),L.g,L.s?'선택':'시·도 먼저');$('#sGu').disabled=!L.s;
+  const D=L.g?G[L.g]||{}:{};$('#sDong').innerHTML=opts(Object.keys(D).sort(ko).map(x=>[x,x]),L.d,L.g?'선택':'구·시 먼저');$('#sDong').disabled=!L.g;
+  const A=L.d?(D[L.d]||[]).slice().sort((a,b)=>ko(a.n,b.n)):[];$('#sApt').innerHTML=opts(A.map(x=>[x.c,x.n.replace(/\([^)]*\)$/,'').replace(/(.{3,})아파트$/,'$1')]),L.c,L.d?`선택 (${A.length}개)`:'동 먼저');$('#sApt').disabled=!L.d;
+ }
+ const ap=ready&&L.c?(IDX[L.s]?.[L.g]?.[L.d]||[]).find(x=>x.c===L.c):null;const zs=ap?.z?.length?ap.z:[59,84];
+ if(cur.area&&!zs.includes(cur.area))zs.push(cur.area);
+ $('#sArea').innerHTML=`<option value="">선택</option>`+zs.sort((a,b)=>a-b).map(z=>`<option value="${z}"${z===cur.area?' selected':''}>${z}㎡ (${PY(z)}평)</option>`).join('');
+ $('#areaSrc').textContent=ap&&!ap.z?.length?'최근 2년 거래가 없어 59·84만 보여요':'';$('#aptRt').textContent=ap?.z?.length&&ap.r&&nz(ap.r)!==nz(($('#sApt').selectedOptions[0]?.textContent)||'')?`실거래: ${ap.r}`:'';
+ $('#sPy').innerHTML=Object.entries(TPL).filter(([k])=>tplOk(k)).map(([k,t])=>`<option value="${k}"${k===cur.tpl?' selected':''}>${t.l}</option>`).join('');
+ renderPick();
+}
+// 단지를 바꿀 때: 이미 단지를 고르고 뭔가 적어 둔 집이면 그 집은 그대로 두고 새 집으로 시작(Victoria 2026-12-26)
+function hasWork(p=cur){const on=o=>Object.values(o||{}).some(Boolean);return on(p.chk)||on(p.whole)||on(p.ext)||!!p.opt?.sac||!!p.price||!!p.jeon||!!(p.memo||'').trim()||!!(p.note||'').trim()||!!(p.ho||'').trim()||!!p.plan||!!p.star}
+function forkForApt(newC){const L=cur.loc||{};if(!L.c||L.c===newC||!hasWork())return false;const old=cur,p=newProp('',old.tpl);p.loc={...L};openProp(p);forked=old;return true}
+let forked=null;
+function setLoc(k,v){forkForApt(k==='c'?v:null);pushUndo();delete cur.area;const L=cur.loc=cur.loc||{};const order=['s','g','d','c'];const i=order.indexOf(k);order.slice(i).forEach(x=>delete L[x]);delete L.n;if(v)L[k]=v;
+ if(k==='c'&&v){for(const a of IDX[L.s][L.g][L.d])if(a.c===v)L.n=a.n}save();renderLoc();forkToast()}
+function forkToast(){if(!forked)return;const n=nameOf(forked);forked=null;render();toast(`다른 단지라 새 집으로 시작했어요. 이전 집(${n})은 집 목록에 그대로 있어요`)}
+$('#sSido').addEventListener('change',e=>setLoc('s',e.target.value));
+$('#sGu').addEventListener('change',e=>setLoc('g',e.target.value));
+$('#sDong').addEventListener('change',e=>setLoc('d',e.target.value));
+$('#sApt').addEventListener('change',e=>{setLoc('c',e.target.value);if(e.target.value)$('#sArea').focus()});
+$('#sArea').addEventListener('change',e=>{const z=+e.target.value||0;pushUndo();if(z)cur.area=z;else delete cur.area;
+ if(z){suggestF();if(cur.f){fMiss='';const t=cur.tpl;choose();if(cur.tpl!==t)return}cur.size=BIG(z)?30:20}save();refresh();renderLoc()});
+$('#sArea').addEventListener('change',()=>applyLib());
+$('#sPy').addEventListener('change',e=>applyTpl(e.target.value));
+
+// 단지 이름 검색 → 위 선택칸 채우기
+let FLAT=null,aptHits=[],aptAct=-1;const nz=s=>s.replace(/\s+/g,'').toLowerCase();const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';const cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-0xAC00;return n>=0&&n<11172?CHO[Math.floor(n/588)]:c}).join('');
+function showApt(h){const l=$('#aptList');l.innerHTML=h;l.hidden=!h;$('#qApt').setAttribute('aria-expanded',!!h)}
+const JM={'ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'};
+const splitJ=t=>t.replace(/[ㄳㄵㄶㄺㄻㄼㄽㄾㄿㅀㅄ]/g,c=>JM[c]);
+function searchApt(e){const el=$('#qApt');if(!(e&&e.isComposing)&&/[ㄳㄵㄶㄺㄻㄼㄽㄾㄿㅀㅄ]/.test(el.value)){const p=el.selectionStart,v=splitJ(el.value);const d=v.length-el.value.length;el.value=v;try{el.setSelectionRange(p+d,p+d)}catch(_){}}
+ const q=splitJ(el.value).trim();if(q.length<2){showApt('');return}if(!IDX){showApt('<p>단지 목록 불러오는 중…</p>');return}
+ if(!FLAT){FLAT=[];for(const s in IDX)for(const g in IDX[s])for(const d in IDX[s][g])for(const a of IDX[s][g][d]){const k=nz(s+g+d+a.n);FLAT.push({s,g,d,c:a.c,n:a.n,k,h:cho(k),hn:cho(a.n.replace(/[^가-힣]/g,''))})}}
+ const t=q.split(/\s+/).map(nz).filter(Boolean);const sub=(x,y)=>{let i=0;for(const c of y)if(c===x[i])i++;return i===x.length};
+ const hit=(a,loose)=>t.every(x=>a.k.includes(x)||(/[ㄱ-ㅎ]/.test(x)&&(a.h.includes(cho(x))||(loose&&x.length>=4&&sub(cho(x).replace(/[^ㄱ-ㅎ]/g,''),a.hn)))));
+ aptHits=FLAT.filter(a=>hit(a,false));if(aptHits.length<30){const cq=t.filter(x=>/[ㄱ-ㅎ]/.test(x)).map(x=>cho(x).replace(/[^ㄱ-ㅎ]/g,'')).join('');
+  const span=y=>{let i=0,st=-1,en=0;for(let j=0;j<y.length&&i<cq.length;j++)if(y[j]===cq[i]){if(st<0)st=j;i++;en=j}return(st>0?100:0)+st+(en-st)};
+  aptHits=aptHits.concat(FLAT.filter(a=>!aptHits.includes(a)&&hit(a,true)).sort((p,q)=>span(p.hn)-span(q.hn)))}aptHits=aptHits.slice(0,30);aptAct=-1;
+ showApt(aptHits.length?aptHits.map((a,i)=>`<button type="button" role="option" data-ai="${i}">${esc(a.n)}<small>${esc(a.g)} ${esc(a.d)}</small></button>`).join(''):'<p>찾는 단지가 없어요. 이름 일부만 넣어보세요.</p>')}
+function pickApt(i){const a=aptHits[i];if(!a)return;forkForApt(a.c);pushUndo();cur.loc={s:a.s,g:a.g,d:a.d,c:a.c,n:a.n};delete cur.area;save();renderLoc();$('#qApt').value='';showApt('');$('#sArea').focus();if(forked)forkToast();else toast('단지를 골랐어요. 평형을 골라주세요')}
+$('#qApt').addEventListener('input',searchApt);$('#qApt').addEventListener('compositionend',()=>setTimeout(searchApt,0));
+$('#qApt').addEventListener('keydown',e=>{const b=[...$('#aptList').querySelectorAll('button')];if(!b.length||$('#aptList').hidden)return;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();aptAct=(aptAct+(e.key==='ArrowDown'?1:-1)+b.length)%b.length;b.forEach((x,i)=>x.classList.toggle('act',i===aptAct));b[aptAct].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'){e.preventDefault();pickApt(aptAct<0?0:aptAct)}else if(e.key==='Escape')showApt('')});
+$('#aptList').addEventListener('pointerdown',e=>e.preventDefault());
+$('#aptList').addEventListener('click',e=>{const b=e.target.closest('[data-ai]');if(b)pickApt(+b.dataset.ai)});
+$('#qApt').addEventListener('blur',()=>setTimeout(()=>showApt(''),150));
+
+// 단지·평형별 평면도 라이브러리: 한 번 올리면 다음부터 자동
+let LIB={};try{LIB=JSON.parse(localStorage.getItem('repaircalc.lib')||'{}')}catch(e){}
+const tplOk=k=>!cur.area||k.startsWith(BIG(cur.area)?'84':'59');
+const libKey=p=>p.loc?.c&&p.area&&p.tpl?`${p.loc.c}_${p.area}_${p.tpl}`:null,libOld=p=>p.loc?.c&&p.area?`${p.loc.c}_${p.area}`:null;
+function libGet(p){const k=libKey(p);if(!k)return null;if(LIB[k])return LIB[k];const o=LIB[libOld(p)];return o&&o.tpl===p.tpl?o:null}
+function savePlanLib(){const k=libKey(cur);if(!k||!cur.plan)return;const v={plan:cur.plan,tpl:cur.tpl,rooms:cur.rooms.map(({id,name,type,m2,x,y,adj})=>adj===undefined?{id,name,type,m2,x,y}:{id,name,type,m2,x,y,adj}),updated:Date.now()};LIB[k]=v;
+ try{localStorage.setItem('repaircalc.lib',JSON.stringify(LIB))}catch(e){}if(db)db.doc('plans/'+k).set(JSON.parse(JSON.stringify(v))).catch(()=>{})}
+function applyLib(){const v=libGet(cur);if(!v||!v.plan)return;
+ const d=defRooms(TPL[v.tpl]?v.tpl:'84-3');const rooms=v.rooms.map(r=>({...r,r:d.find(x=>x.id===r.id)?.r||null,note:''}));if(!rooms.some(r=>r.type==='all'))rooms.unshift(d[0]);
+ const keep=new Set(rooms.map(r=>r.id));for(const id in cur.chk)if(!keep.has(id))delete cur.chk[id];
+ cur.plan=v.plan;cur.tpl=TPL[v.tpl]?v.tpl:cur.tpl;cur.rooms=rooms;save();refresh();renderLoc();toast('이 단지·평형·구조에 저장해둔 평면도를 불러왔어요')}
+
+// 요약 이미지
+let dls=null;if(window.claude?.use)claude.use('downloads').then(d=>{dls=d;$('#imgSave').hidden=!d}).catch(()=>{});
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+function rr(x,X,y,w,h,r){x.beginPath();x.roundRect?x.roundRect(X,y,w,h,r):x.rect(X,y,w,h)}
+async function makeImage(){
+ const W=1080,P=48,F='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+ try{await Promise.all(['500','700','800'].map(w=>document.fonts.load(`${w} 30px "Pretendard Variable"`,'가나다라 0123456789만원')))}catch(e){}
+ let pic;const u=planUrl(cur);
+ if(u)pic=await loadImg(u);else{const svg=$('#plan svg').cloneNode(true);svg.setAttribute('xmlns','http://www.w3.org/2000/svg');const vb=svg.viewBox.baseVal;svg.setAttribute('width',1000);svg.setAttribute('height',Math.round(1000*vb.height/vb.width));svg.querySelectorAll('text').forEach(t=>t.setAttribute('fill','#777'));svg.querySelectorAll('.ov').forEach(o=>{o.setAttribute('fill','#990f3d');o.setAttribute('fill-opacity',o.parentNode.classList.contains('sel')?.18:0)});pic=await loadImg(URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'})))}
+ const pw=W-2*P,ph=Math.round(pw*pic.height/pic.width),L=lines(),pr=+cur.price||0;
+ const memoTxt=[refTxt(),(cur.noteSum||cur.note||'').trim()].filter(Boolean).join('\n');const mc=document.createElement('canvas').getContext('2d');mc.font=`500 28px ${F}`;
+ const ML=[];for(const para of memoTxt.split('\n')){let line='';for(const ch of para){if(mc.measureText(line+ch).width>W-2*P-40){ML.push(line);line=ch}else line+=ch}ML.push(line)}const ML2=memoTxt?ML.slice(0,8):[];
+ const MH=ML2.length?70+ML2.length*40+20:0;
+ const PI=PRE.findIndex((_,i)=>preOn(i)),onlyExt=!cur.rooms.some(r=>isOn(r)&&!EXT_T[r.type]),PN=PI>=0&&(PRE[PI][2]||onlyExt)?PRE[PI][0]:'';
+ const H=P+120+ph+40+(PN?64:0)+L.length*46+(pr?200:90)+MH+P;
+ const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#0d7680';x.fillRect(0,0,W,12);
+ x.fillStyle='#1a1817';x.font=`800 44px ${F}`;x.fillText(nameOf(cur),P,P+50,W-2*P);
+ const d=new Date();x.fillStyle='#6b645d';x.font=`500 26px ${F}`;x.fillText([`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`,`${cur.size}평대 기준`,pr?`매매 ${man(pr)}`:'',cur.jeon?`전세 ${man(cur.jeon)}`:''].filter(Boolean).join(' · '),P,P+94,W-2*P);
+ const top=P+120;x.drawImage(pic,P,top,pw,ph);x.strokeStyle='#ddd';x.lineWidth=2;x.strokeRect(P,top,pw,ph);
+ for(const r of cur.rooms){if(r.type==='all'||r.type==='hall')continue;const it=canChk(r)?RI[r.type]:null,on=isOn(r),nm=lblName(r),cx=P+pw*r.x/100,cy=top+ph*r.y/100;
+  x.font=`700 ${it?24:20}px ${F}`;const tw=x.measureText(nm).width,bw=tw+(it?52:20),bh=it?42:32;
+  rr(x,cx-bw/2,cy-bh/2,bw,bh,8);x.fillStyle=on?'#990f3d':it?'#fff':'rgba(255,255,255,.85)';x.fill();if(it&&!on){x.strokeStyle='#8a847c';x.lineWidth=2;x.stroke()}
+  if(it){const bx=cx-bw/2+10,by=cy-11;x.fillStyle='#fff';x.fillRect(bx,by,22,22);x.strokeStyle=on?'#fff':'#6b645d';x.lineWidth=2.5;x.strokeRect(bx,by,22,22);if(on){x.strokeStyle='#990f3d';x.lineWidth=4;x.beginPath();x.moveTo(bx+4,by+11);x.lineTo(bx+9,by+17);x.lineTo(bx+18,by+5);x.stroke()}}
+  x.fillStyle=on?'#fff':'#1a1817';x.textBaseline='middle';x.fillText(nm,cx-bw/2+(it?40:10),cy+1);x.textBaseline='alphabetic'}
+ {const t=TPL[cur.tpl],v=t?.vb,up=!!planUrl(cur);let cx=P+pw/2,cy=top+ph/2;if(!up&&t?.wq){cx=P+pw*(t.wq[0]-v[0])/v[2];cy=top+ph*(t.wq[1]-v[1])/v[3]}
+  x.font=`700 22px ${F}`;const B=id=>{const w=WH.find(q=>q.id===id);return{id,n:w.n,on:!!cur.whole[id],w:x.measureText(w.n).width+50}};const rows=[['wall'],['floor','maru']].map(g=>g.map(B)),g=8,bh=38,rw=rows.map(r=>r.reduce((a,b)=>a+b.w,0)+g*(r.length-1)),W2=Math.max(...rw)+20,H2=rows.length*bh+g*(rows.length-1)+20;
+  rr(x,cx-W2/2,cy-H2/2,W2,H2,12);x.fillStyle='rgba(255,255,255,.8)';x.fill();
+  rows.forEach((r,i)=>{let bx=cx-rw[i]/2;const by=cy-H2/2+10+i*(bh+g);for(const b of r){rr(x,bx,by,b.w,bh,8);x.fillStyle=b.on?'#990f3d':'#fff';x.fill();if(!b.on){x.strokeStyle='#9a948c';x.lineWidth=2;x.stroke()}
+   const kx=bx+10,ky=by+bh/2-10;x.fillStyle='#fff';x.fillRect(kx,ky,20,20);x.strokeStyle=b.on?'#fff':'#6b645d';x.lineWidth=2.5;x.strokeRect(kx,ky,20,20);if(b.on){x.strokeStyle='#990f3d';x.lineWidth=4;x.beginPath();x.moveTo(kx+4,ky+10);x.lineTo(kx+8,ky+15);x.lineTo(kx+16,ky+5);x.stroke()}
+   x.fillStyle=b.on?'#fff':'#1a1817';x.textBaseline='middle';x.textAlign='left';x.fillText(b.n,bx+38,by+bh/2+1);x.textBaseline='alphabetic';bx+=b.w+g}})}
+ let y=top+ph+60;
+ if(ML2.length){const y0=top+ph+30,bh=40+ML2.length*40+20;x.textAlign='left';x.fillStyle='#f6efe6';x.fillRect(P,y0,W-2*P,bh);x.fillStyle='#990f3d';x.font=`700 26px ${F}`;x.fillText(cur.noteSum?'메모 요약':'메모',P+20,y0+38);x.fillStyle='#1a1817';x.font=`500 28px ${F}`;ML2.forEach((l,i)=>x.fillText(l,P+20,y0+80+i*40));y=y0+bh+60}
+ if(PN){x.textAlign='left';x.font=`800 34px ${F}`;const tw=x.measureText(PN).width;rr(x,P,y-34,tw+36,50,10);x.fillStyle='#990f3d';x.fill();x.fillStyle='#fff';x.fillText(PN,P+18,y+2);y+=64}
+ x.font=`500 30px ${F}`;
+ for(const l of L){x.fillStyle='#1a1817';x.textAlign='left';x.fillText(l[0],P,y);x.textAlign='right';x.fillText(man(l[1]),W-P,y);x.strokeStyle='#eee';x.lineWidth=1;x.beginPath();x.moveTo(P,y+16);x.lineTo(W-P,y+16);x.stroke();y+=46}
+ if(!L.length){x.fillStyle='#6b645d';x.fillText('체크한 수리 항목 없음',P,y);y+=46}
+ y+=20;x.fillStyle='#1a1817';x.fillRect(P,y-30,W-2*P,3);y+=24;x.textAlign='left';x.font=`700 32px ${F}`;x.fillText('예상 수리비',P,y);x.textAlign='right';x.fillStyle='#990f3d';x.font=`800 46px ${F}`;x.fillText(man(total()),W-P,y+4);
+ if(pr){const iv=invOf();y+=56;x.fillStyle='#6b645d';x.textAlign='left';x.font=`500 26px ${F}`;x.fillText(`투자금 (매매${cur.jeon?' − 전세':''})`,P,y);x.textAlign='right';x.fillText(man(iv),W-P,y);y+=50;x.fillStyle='#1a1817';x.textAlign='left';x.font=`700 30px ${F}`;x.fillText('총 투자금 (투자금+수리비)',P,y);x.textAlign='right';x.font=`800 45px ${F}`;x.fillText(man(iv+total()),W-P,y+4)}
+ x.textAlign='left';return new Promise(r=>c.toBlob(r,'image/png'))}
+let lastBlob=null;
+async function openImg(){try{toast('이미지를 만드는 중…');lastBlob=await makeImage();$('#imgOut').src=URL.createObjectURL(lastBlob);$('#imgShare').hidden=!canShareImg();$('#imgDlg').hidden=false;$('#imgClose').focus()}catch(e){console.warn(e);toast('이미지를 만들지 못했어요')}}
+$('#imgBtn').addEventListener('click',openImg);$('#mImg').addEventListener('click',openImg);
+function imgFile(){return new File([lastBlob],`수리비_${nameOf(cur).replace(/[\\/:*?"<>|\s]+/g,'_')}.png`,{type:'image/png'})}
+function canShareImg(){try{return !!(navigator.share&&navigator.canShare&&lastBlob&&navigator.canShare({files:[imgFile()]}))}catch(e){return false}}
+$('#imgShare').addEventListener('click',async()=>{try{await navigator.share({files:[imgFile()],title:nameOf(cur)})}catch(e){if(e.name!=='AbortError')toast('공유 창을 열 수 없어요. 사진을 길게 눌러 저장해 주세요')}});
+$('#imgClose').addEventListener('click',()=>$('#imgDlg').hidden=true);
+$('#imgDlg').addEventListener('click',e=>{if(e.target.id==='imgDlg')$('#imgDlg').hidden=true});
+$('#imgSave').addEventListener('click',async()=>{if(!dls||!lastBlob)return;try{await dls.save({filename:`수리비_${nameOf(cur).replace(/[\\/:*?"<>|\s]+/g,'_')}.png`,data:lastBlob});toast('저장했어요')}catch(e){toast('저장하지 않았어요')}});
+
+// 구조: 계단식/복도식 · 방 수 · 욕실 수 · 베이 버튼, 준공연도 추천
+function PY(z){return Math.round(z*1.33/3.3058)}function BIG(z){return PY(z)>=30}
+const cls=()=>cur.area?(BIG(cur.area)?'84':'59'):(cur.tpl||'84').slice(0,2);
+const tplsOf=c=>Object.keys(TPL).filter(k=>k.startsWith(c));
+const rcnt=k=>TPL[k].rooms.filter(r=>r[2]==='room').length;
+const attr=k=>({h:TPL[k].h,r:rcnt(k),b:TPL[k].b,y:TPL[k].y});
+function curApt(p=cur){const L=p.loc||{};return IDX&&L.c?(IDX[L.s]?.[L.g]?.[L.d]||[]).find(x=>x.c===L.c):null}
+// 시에(시스템 에어컨) 칸: 4베이·타워형이거나 2015년 이후 준공 단지(Victoria 2026-12-26)
+const SAC_YEAR=2015;function sacOk(p=cur){return !!TPL[p.tpl]?.nx||(+curApt(p)?.y||0)>=SAC_YEAR}
+// 준공연도·면적별 일반적인 구조(대략). [~연도까지, 복도/계단, 방, 욕실, 베이]
+const ERA59=[[1994,'복도',3,1,2],[2004,'계단',3,1,2],[9999,'계단',3,2,3]];
+const ERA84=[[1990,'계단',3,1,2],[1999,'계단',3,2,2],[2005,'계단',3,2,3],[9999,'계단',3,2,4]];
+let fSug='';
+function suggestF(){const ap=curApt(),y=ap?.y;fSug='';const a=cur.area||0,T=cls()==='59'?ERA59:ERA84;const e=y?T.find(x=>y<=x[0]):T[1];
+ let [,h,r,b,bay]=e;if(a&&a<50){r=2;b=1}if(a>=100){r=4;b=2}if(ap?.hl==='계')h='계단';else if(ap?.hl==='복')h='복도';
+ cur.f={h,r,b,y:bay};fSug=`${y?y+'년 준공':'준공연도 정보 없음'}${ap?.hh?' · '+ap.hh+'세대':''} ${a?a+'㎡':''} → 보통 ${h}식 · 방${r} · 욕실${b} · ${bay}베이. 다르면 바꿔주세요.`}
+function bestTpl(pri){const f=cur.f||{},ks=tplsOf(cls());let best=null,bs=-1;
+ for(const k of ks){const a=attr(k);let sc=0;for(const q of['h','r','b','y'])if(f[q]!=null&&String(a[q])===String(f[q]))sc+=q===pri?10:2;if(k===cur.tpl)sc+=1;if(k.endsWith('-3'))sc+=.5;if(sc>bs){bs=sc;best=k}}return best}
+let fMiss='';
+function choose(pri){const want={...(cur.f||{})};let k=null;
+ if(pri){const ct=TPL[cur.tpl]&&cur.tpl.startsWith(cls())?attr(cur.tpl):null,W={h:4,r:4,b:2,y:2};let bs=-1;
+  for(const c of tplsOf(cls())){const a=attr(c);if(String(a[pri])!==String(want[pri]))continue;if((pri==='b'||pri==='y')&&ct&&(a.h!==ct.h||String(a.r)!==String(ct.r)))continue;
+   let sc=0;for(const q in W)if(q!==pri&&String(a[q])===String(want[q]))sc+=W[q];if(c===cur.tpl)sc+=.1;if(c.endsWith('-3'))sc+=.05;if(sc>bs){bs=sc;k=c}}}
+ if(!k)k=bestTpl(pri);const a=attr(k);
+ const prevA=TPL[cur.tpl]&&cur.tpl.startsWith(cls())?attr(cur.tpl):null;
+ const chg=pri&&prevA?['h','r','b','y'].filter(q=>q!==pri&&String(a[q])!==String(prevA[q])):[];
+ fMiss='';
+ cur.f={h:a.h,r:a.r,b:a.b,y:a.y};if(k!==cur.tpl)applyTpl(k);else{save();renderPick()}
+ if(chg.length){toast(`${FL(pri,a[pri])} 평면도에 맞춰 ${chg.map(q=>FL(q,a[q])).join('·')}(으)로 바꿨어요`);
+  chg.forEach(q=>{const b=document.querySelector(`${PICK[q]} button.on`);if(b){b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')}})}}
+const FL=(q,v)=>q==='h'?v+'식':q==='r'?'방'+v:q==='b'?'화'+v:v==='t'?'타워형':v+'베이';
+// 평면도 없는 화장실·베이 버튼: 'disable'=흐리게·안 눌림(1안), 'notice'=보통 모양·누르면 안내(2안), 'both'=흐리게+안 바뀜+누르면 안내(최종)
+const NA_MODE='both';
+const PICK={h:'#fHall',r:'#fRoom',b:'#fBath',y:'#fBay'};
+// 계단/복도·방 개수는 언제나 누를 수 있음(나머지는 가까운 구조로 맞춤). 화장실·베이는 지금 방 개수에 있는 것만.
+function pickOk(q,v){if(q==='h'||q==='r')return tplsOf(cls()).some(k=>String(attr(k)[q])===String(v));const c=cls(),t=TPL[cur.tpl]&&cur.tpl.startsWith(c)?attr(cur.tpl):null;if(!t)return true;
+ return tplsOf(c).some(k=>{const a=attr(k);return a.h===t.h&&String(a.r)===String(t.r)&&String(a[q])===String(v)})}
+function renderPick(){const c=cls(),t=TPL[cur.tpl]&&cur.tpl.startsWith(c)?attr(cur.tpl):{};
+ const seg=(id,vals,on,lab)=>{const q=Object.keys(PICK).find(k=>PICK[k]===id);$(id).innerHTML=vals.map(v=>{const isOn=String(on)===String(v),na=!isOn&&!pickOk(q,v);return `<button data-v="${v}" class="${isOn?'on':''}${na&&NA_MODE!=='notice'?' na':''}"${na?(NA_MODE==='disable'?' disabled':' data-na="1"'):''}>${lab(v)}</button>`}).join('')};
+ seg('#fHall',['계단','복도'],t.h,v=>v);seg('#fRoom',c==='59'?[2,3]:[2,3,4],t.r,v=>'방'+v);seg('#fBath',[1,2],t.b,v=>'화'+v);
+ seg('#fBay',[2,3,4,'t'],t.y,v=>v==='t'?'타워형':v+'베이');
+ $('#fNote').textContent=[fSug,fMiss].filter(Boolean).join(' ')}
+for(const [id,q] of [['#fHall','h'],['#fRoom','r'],['#fBath','b'],['#fBay','y']])
+ $(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;if(b.classList.contains('na')||b.dataset.na){if(NA_MODE!=='disable'){const t=attr(cur.tpl);toast(q==='h'||q==='r'?`${cls()}㎡에 ${FL(q,q==='h'?v:+v)} 구조는 드물어서 평면도가 없어요`:`${FL('r',t.r)}${t.h==='복도'?'(복도식)':''}에 ${FL(q,q==='h'||v==='t'?v:+v)} 구조는 드물어서 평면도가 없어요`)}return}fSug='';const ct=TPL[cur.tpl]&&cur.tpl.startsWith(cls())?attr(cur.tpl):(cur.f||{});cur.f={h:ct.h,r:ct.r,b:ct.b,y:ct.y,[q]:q==='h'||v==='t'?v:+v};choose(q)});
+
+// 시작
+const ls=lsLoad();if(ls){props=ls.props||[];prices=ls.prices||{}}
+openProp(props.find(p=>p.id===ls?.cur)||[...props].sort((a,b)=>b.updated-a.updated)[0]||blankProp());
+(async()=>{try{
+ if(!window.claude?.use)return;
+ const [d,a]=await Promise.all([claude.use('db'),claude.use('assets')]);assets=a;if(!d)return;
+ const to=setTimeout(()=>toast('저장소 응답이 늦어요. 지금은 이 브라우저에만 저장돼요'),10000);
+ const [ps,pr,pl]=await Promise.all([d.collection('props').get(),d.doc('settings/prices2').get(),d.collection('plans').get().catch(()=>null)]);clearTimeout(to);db=d;
+ if(pl)for(const x of pl.docs){const v=x.data();if(v&&v.plan&&Array.isArray(v.rooms))LIB[x.id]=JSON.parse(JSON.stringify(v))}
+ const list=ps.docs.map(s=>JSON.parse(JSON.stringify(s.data()))).filter(x=>x&&x.id&&Array.isArray(x.rooms));
+ if(pr.exists)prices={...(pr.data().prices||{})};
+ if(list.length||!props.length){const keep=cur;props=list;if(keep&&!keep.sample&&!keep.blank&&!props.some(p=>p.id===keep.id)){props.push(keep);save(keep)}
+  openProp(props.find(p=>p.id===keep?.id)||[...props].sort((a,b)=>b.updated-a.updated)[0]||keep||blankProp())}
+ else{props.forEach(p=>save(p));render()}
+}catch(e){console.warn(e)}})();
+
+}
+</script>
+</body>
+</html>
