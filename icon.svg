@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8174c"/><stop offset="1" stop-color="#7a0b30"/></linearGradient></defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<!-- 집 -->
+<g transform="translate(-20 30)">
+<path d="M90 270 L230 150 L370 270 Z" fill="#dcb17f" stroke="#f6efe6" stroke-width="14" stroke-linejoin="round"/>
+<rect x="118" y="262" width="224" height="170" rx="10" fill="#f6efe6"/>
+<rect x="206" y="340" width="50" height="92" rx="8" fill="#990f3d"/>
+<rect x="142" y="300" width="44" height="40" rx="6" fill="#dcb17f"/>
+<rect x="276" y="300" width="44" height="40" rx="6" fill="#dcb17f"/>
+</g>
+<!-- 요술봉 (오른쪽 위에서 지붕을 탁) -->
+<line x1="300" y1="150" x2="440" y2="40" stroke="#1a1817" stroke-width="30" stroke-linecap="round"/>
+<line x1="408" y1="65" x2="440" y2="40" stroke="#f6efe6" stroke-width="30" stroke-linecap="round"/>
+<line x1="300" y1="150" x2="322" y2="133" stroke="#f6efe6" stroke-width="30" stroke-linecap="round"/>
+<!-- 별 (봉 끝, 지붕 꼭대기에 닿음) -->
+<g transform="translate(262 168) rotate(-12)">
+<path d="M0 -62 L17 -19 L62 -19 L26 8 L39 53 L0 27 L-39 53 L-26 8 L-62 -19 L-17 -19 Z" fill="#ffd24a" stroke="#f2b01e" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<!-- 탁! 반짝임 -->
+<g stroke="#ffd24a" stroke-width="12" stroke-linecap="round">
+<line x1="170" y1="120" x2="150" y2="92"/><line x1="138" y1="168" x2="104" y2="160"/><line x1="222" y1="92" x2="222" y2="58"/>
+</g>
+<g fill="#ffd24a">
+<path d="M420 200 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9z"/>
+<path d="M90 70 l7 17 17 7 -17 7 -7 17 -7 -17 -17 -7 17 -7z" fill-opacity=".85"/>
+<path d="M440 330 l6 14 14 6 -14 6 -6 14 -6 -14 -14 -6 14 -6z" fill-opacity=".8"/>
+</g>
+</svg>
