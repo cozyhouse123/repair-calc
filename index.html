@@ -105,7 +105,7 @@ button.pri{background:#990f3d;border-color:#990f3d;color:#fff}
 .locFold>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.35}
 .locFold>summary::-webkit-details-marker{display:none}
 .locFold>summary em{font-style:normal;font-size:13px;font-weight:600;color:var(--cl);white-space:nowrap;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
-.locFold[open]>summary em{color:var(--mut)}
+.locFold[open]>summary em{color:var(--mut)}.locFold>summary em::after{content:'변경'}.locFold[open]>summary em::after{content:'접기'}
 .locFold #locSum small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
 .locIn{padding:0 14px 14px}
 @media(max-width:600px){h1{font-size:20px}header .wrap{padding-block:10px;gap:8px}.hbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;width:100%;gap:6px}.hbar button,.hbar select{min-height:38px;padding:0 10px;font-size:14px}
@@ -164,7 +164,7 @@ label:has(> .rtAbs){position:relative}.rtAbs{position:absolute;left:0;right:0;to
     <a class="guideLnk" href="https://cozyhouse123.github.io/repair-calc/guide/" target="_blank" rel="noopener">가이드</a>
   </nav>
   <section class="info loc">
-    <details id="locFold" class="locFold wide"><summary><span id="locSum"></span><em>변경</em></summary><div class="info locIn">
+    <details id="locFold" class="locFold wide"><summary><span id="locSum"></span><em aria-hidden="true"></em></summary><div class="info locIn">
     <div class="srch wide"><label>단지 검색 (초성 검색, 또는 아래에서 차례로 고르기)<input id="qApt" autocomplete="off" placeholder="예: 강서 한사랑, 야탑 매화, 등촌 ㅅㄱ" role="combobox" aria-expanded="false" aria-controls="aptList"></label><div id="aptList" class="alist" role="listbox" hidden></div></div>
     <label class="c3">시·도<select id="sSido"></select></label>
     <label class="c3">구·시<select id="sGu"></select></label>
