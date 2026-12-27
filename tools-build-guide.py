@@ -1,4 +1,4 @@
-import markdown,re,sys
+import markdown,re,sys,time
 md=open('guide/guide.md').read()
 M=lambda t:markdown.markdown(t,extensions=['tables','nl2br','sane_lists'])
 title,rest=md.split('\n',1)
@@ -17,7 +17,7 @@ for i,p in enumerate(parts):
     m=re.match(r'!\[([^\]]*)\]\(([^)]+)\)\s*',c)
     if m:
       txt=c[m.end():]
-      html+=f'<div class="row{" big" if "04-plan" in m.group(2) else ""}"><figure><img src="{m.group(2)}" alt="{m.group(1)}" loading="lazy"></figure><div class="txt">{circ(M(txt))}</div></div>'
+      html+=f'<div class="row{" big" if "04-plan" in m.group(2) else ""}"><figure><img src="{m.group(2)}?v={int(time.time())}" alt="{m.group(1)}" loading="lazy"></figure><div class="txt">{circ(M(txt))}</div></div>'
     elif c:html+='<div class="txt solo">'+circ(M(c))+'</div>'
   out.append(html+'</section>')
 body='\n'.join(out)
