@@ -17,7 +17,7 @@ for i,p in enumerate(parts):
     m=re.match(r'!\[([^\]]*)\]\(([^)]+)\)\s*',c)
     if m:
       txt=c[m.end():]
-      html+=f'<div class="row"><figure><img src="{m.group(2)}" alt="{m.group(1)}" loading="lazy"></figure><div class="txt">{circ(M(txt))}</div></div>'
+      html+=f'<div class="row{" big" if "04-plan" in m.group(2) else ""}"><figure><img src="{m.group(2)}" alt="{m.group(1)}" loading="lazy"></figure><div class="txt">{circ(M(txt))}</div></div>'
     elif c:html+='<div class="txt solo">'+circ(M(c))+'</div>'
   out.append(html+'</section>')
 body='\n'.join(out)
@@ -33,6 +33,7 @@ h2{font-size:22px;margin:0 0 14px;color:var(--cl)}h3{font-size:17px;margin:22px 
 section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin:22px 0}
 section.intro{background:none;border:0;padding:8px 0}
 .row{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:28px;align-items:start}
+.row.big{grid-template-columns:minmax(0,520px) 1fr}
 .row+.row{margin-top:26px;padding-top:26px;border-top:1px dashed var(--line)}
 figure{margin:0;position:sticky;top:14px}
 img{display:block;width:100%;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);background:#fff}
