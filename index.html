@@ -234,6 +234,8 @@ const WH=[
  {id:'sash',n:'샷시',p:[950,1200]},{id:'tile',n:'타일',p:[200,250],s:'발코니·현관·주방'},{id:'light',n:'조명',p:[100,100]},
  {id:'door',n:'도어(문선)',p:[240,300],s:'+9mm 문선'},{id:'mold',n:'걸레받이+몰딩',p:[90,90]},{id:'film',n:'필름',p:[200,270],s:'방화문·방문'},{id:'paint',n:'페인트',p:[80,90],s:'베란다 탄성'}];
 const ALLROOM=['wall','floor','maru','tile','light','door','mold','film','paint'];
+// 올수리 확장(Victoria 2026-12-27): 안방 빼고 모든 방·거실 확장(이미 확장됨·확장 불가 방 제외), 주방은 확장 X
+const preExt=r=>(r.type==='room'||r.type==='living')&&r.id!=='mb'&&!/안방/.test(r.name||'');
 const PRE=[['도배만',['wall']],['도배+장판',['wall','floor']],['도배+필름',['wall','film']],['도배+장판+필름',['wall','floor','film']],['샷시 빼고 올수리',ALLROOM,1],['샷시 포함 올수리',[...ALLROOM,'sash'],1]];
 const preOn=i=>{const ids=PRE[i][1],w=Object.keys(cur.whole||{}).filter(k=>cur.whole[k]);return w.length===ids.length&&ids.every(k=>cur.whole[k])};
 const DEF=Object.fromEntries([...Object.values(RI),...WH].map(i=>[i.id,i.p]));
@@ -553,10 +555,10 @@ plan.addEventListener('pointerdown',e=>{const p=e.target.closest('.pin');if(!p||
 plan.addEventListener('pointermove',e=>{if(!drag)return;const b=plan.getBoundingClientRect(),r=cur.rooms.find(x=>x.id===drag.id);r.x=Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100));r.y=Math.max(0,Math.min(100,(e.clientY-b.top)/b.height*100));drag.el.style.left=r.x+'%';drag.el.style.top=r.y+'%';drag.moved=true});
 plan.addEventListener('pointerup',()=>{if(!drag)return;if(drag.moved){save();savePlanLib()}else undo.pop();setTimeout(()=>drag=null,0)});
 $('#pre').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(!b)return;const [n,ids,full]=PRE[+b.dataset.pre];pushUndo();
- if(preOn(+b.dataset.pre)){cur.whole={};if(full)for(const r of cur.rooms){const t=r.type;if(t==='bath'||t==='kitchen'||t==='entry'||t==='living'||r.id==='r2')delete cur.chk[r.id]}save();refresh();toast(n+' 선택을 풀었어요');return}
+ if(preOn(+b.dataset.pre)){cur.whole={};if(full)for(const r of cur.rooms){const t=r.type;if(t==='bath'||t==='kitchen'||t==='entry'||preExt(r))delete cur.chk[r.id]}save();refresh();toast(n+' 선택을 풀었어요');return}
  cur.whole={};ids.forEach(i=>cur.whole[i]=true);
- if(full){let ext=false;for(const r of cur.rooms){const t=r.type;if(t==='bath'||t==='kitchen'||t==='entry'||(t==='living'&&!extBy(r).length))cur.chk[r.id]=true;if(t==='room'&&r.id==='r2'&&!ext&&!extBy(r).length){cur.chk[r.id]=true;ext=true}}}
- save();refresh();toast(n+'로 골랐어요'+(full?'. 욕실·주방·현관·거실 확장·작은방 1 확장도 체크했어요':''))});
+ if(full){for(const r of cur.rooms){const t=r.type;if(t==='bath'||t==='kitchen'||t==='entry'||(preExt(r)&&canChk(r)&&!extBy(r).length))cur.chk[r.id]=true}}
+ save();refresh();toast(n+'로 골랐어요'+(full?'. 욕실·주방·현관과 안방 뺀 방·거실 확장도 체크했어요':''))});
 document.querySelector('.panel').addEventListener('change',e=>{const t=e.target;if(t.dataset.w){if(PLANW.includes(t.dataset.w))pushUndo();if(t.checked)cur.whole[t.dataset.w]=true;else delete cur.whole[t.dataset.w];save();refresh()}else if(t.dataset.rc){toggleRoom(t.dataset.rc)}});
 let clrArm=0;
 $('#resetBtn').addEventListener('click',()=>{const PW=PLANW,w=cur.whole||{};if(!Object.keys(cur.chk||{}).length&&!PW.some(k=>w[k])){toast('평면도에 체크된 게 없어요');return}pushUndo();cur.chk={};cur.whole={...w};PW.forEach(k=>delete cur.whole[k]);save();refresh();toast('평면도 체크를 초기화했어요. ← 되돌리기로 살릴 수 있어요')});
