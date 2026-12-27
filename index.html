@@ -165,7 +165,7 @@ label:has(> .rtAbs){position:relative}.rtAbs{position:absolute;left:0;right:0;to
   </nav>
   <section class="info loc">
     <details id="locFold" class="locFold wide"><summary><span id="locSum"></span><em>변경</em></summary><div class="info locIn">
-    <div class="srch wide"><label>단지 검색 (초성 검색, 또는 아래에서 차례로 고르기)<input id="qApt" autocomplete="off" placeholder="예: 강서 한사랑, 야탑 매화" role="combobox" aria-expanded="false" aria-controls="aptList"></label><div id="aptList" class="alist" role="listbox" hidden></div></div>
+    <div class="srch wide"><label>단지 검색 (초성 검색, 또는 아래에서 차례로 고르기)<input id="qApt" autocomplete="off" placeholder="예: 강서 한사랑, 야탑 매화, 등촌 ㅅㄱ" role="combobox" aria-expanded="false" aria-controls="aptList"></label><div id="aptList" class="alist" role="listbox" hidden></div></div>
     <label class="c3">시·도<select id="sSido"></select></label>
     <label class="c3">구·시<select id="sGu"></select></label>
     <label class="c2">동 (법정동)<select id="sDong"></select></label>
@@ -665,7 +665,7 @@ function searchApt(e){const el=$('#qApt');if(!(e&&e.isComposing)&&/[ㄳㄵㄶㄺ
  if(!FLAT){FLAT=[];for(const s in IDX)for(const g in IDX[s])for(const d in IDX[s][g])for(const a of IDX[s][g][d]){const k=nz(s+g+d+a.n);FLAT.push({s,g,d,c:a.c,n:a.n,k,h:cho(k),hn:cho(a.n.replace(/[^가-힣]/g,''))})}}
  const t=q.split(/\s+/).map(nz).filter(Boolean);const sub=(x,y)=>{let i=0;for(const c of y)if(c===x[i])i++;return i===x.length};
  const hit=(a,loose)=>t.every(x=>a.k.includes(x)||(/[ㄱ-ㅎ]/.test(x)&&(a.h.includes(cho(x))||(loose&&x.length>=4&&sub(cho(x).replace(/[^ㄱ-ㅎ]/g,''),a.hn)))));
- aptHits=FLAT.filter(a=>hit(a,false));if(aptHits.length<30){const cq=t.filter(x=>/[ㄱ-ㅎ]/.test(x)).map(x=>cho(x).replace(/[^ㄱ-ㅎ]/g,'')).join('');
+ aptHits=FLAT.filter(a=>hit(a,false));{const nm=a=>t.reduce((n,x)=>n+((/[ㄱ-ㅎ]/.test(x)?a.hn.includes(cho(x).replace(/[^ㄱ-ㅎ]/g,'')):nz(a.n).includes(x))?1:0),0);aptHits=aptHits.map((a,i)=>[a,nm(a),i]).sort((p,q)=>q[1]-p[1]||p[2]-q[2]).map(x=>x[0])}if(aptHits.length<30){const cq=t.filter(x=>/[ㄱ-ㅎ]/.test(x)).map(x=>cho(x).replace(/[^ㄱ-ㅎ]/g,'')).join('');
   const span=y=>{let i=0,st=-1,en=0;for(let j=0;j<y.length&&i<cq.length;j++)if(y[j]===cq[i]){if(st<0)st=j;i++;en=j}return(st>0?100:0)+st+(en-st)};
   aptHits=aptHits.concat(FLAT.filter(a=>!aptHits.includes(a)&&hit(a,true)).sort((p,q)=>span(p.hn)-span(q.hn)))}aptHits=aptHits.slice(0,30);aptAct=-1;
  showApt(aptHits.length?aptHits.map((a,i)=>`<button type="button" role="option" data-ai="${i}">${esc(a.n)}<small>${esc(a.g)} ${esc(a.d)}</small></button>`).join(''):'<p>찾는 단지가 없어요. 이름 일부만 넣어보세요.</p>')}
