@@ -36,7 +36,7 @@ section.intro{background:none;border:0;padding:8px 0}
 .row+.row{margin-top:26px;padding-top:26px;border-top:1px dashed var(--line)}
 figure{margin:0;position:sticky;top:14px}
 img{display:block;width:100%;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);background:#fff}
-.txt>:first-child{margin-top:0}.solo{margin-top:16px}
+.txt>:first-child{margin-top:0}.lead{font-weight:800;font-size:17px}.solo{margin-top:16px}
 strong{background:linear-gradient(transparent 58%,#ffe58a 58%);padding:0 2px;font-weight:700}
 .no{display:inline-flex;align-items:center;justify-content:center;font-size:0;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;vertical-align:-4px;margin-right:6px;text-indent:0}
 .no::after{font-size:13px;font-weight:700;content:attr(data-n)}
@@ -52,4 +52,5 @@ html=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="
 <main>{body}</main></body></html>'''
 # number badges: data-n with digit
 html=re.sub(r'<span class="no">([①-⑳])</span>',lambda m:f'<span class="no" data-n="{ord(m.group(1))-0x245F}">{m.group(1)}</span>',html)
+html=html.replace('<strong>'+'임장을 다녀온 뒤','<b class="lead">임장을 다녀온 뒤',1).replace('계산기입니다.</strong>','계산기입니다.</b>',1)
 open('guide/index.html','w').write(html)
