@@ -37,10 +37,9 @@ section.intro{background:none;border:0;padding:8px 0}
 figure{margin:0;position:sticky;top:14px}
 img{display:block;width:100%;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);background:#fff}
 .txt>:first-child{margin-top:0}.lead{font-weight:800;font-size:17px}.solo{margin-top:16px}
-strong{background:linear-gradient(transparent 58%,#ffe58a 58%);padding:0 2px;font-weight:700}
-.no{display:inline-flex;align-items:center;justify-content:center;font-size:0;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;vertical-align:-4px;margin-right:6px;text-indent:0}
-.no::after{font-size:13px;font-weight:700;content:attr(data-n)}
-ul,ol{padding-left:20px}li{margin:6px 0}.txt>ul{list-style:none;padding-left:0}.txt>ul>li{padding-left:30px;text-indent:-30px}.txt>ul>li>ul{text-indent:0}ul ul{margin:4px 0}ul ul li{margin:2px 0}
+strong{font-weight:700}
+.no{font-weight:700;display:inline-block;min-width:22px;text-indent:0}
+ul,ol{padding-left:20px}li{margin:6px 0}.txt>ul{list-style:none;padding-left:0}.txt>ul>li{padding-left:24px;text-indent:-24px}.txt>ul>li>ul{text-indent:0}ul ul{margin:4px 0}ul ul li{margin:2px 0}
 table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:14px}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:#f1ebe2}td:nth-child(n+2),th:nth-child(n+2){text-align:right}
 a{color:var(--cl)}.cta{display:inline-block;margin-top:14px;background:var(--cl);color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600}
 @media (max-width:760px){.row{grid-template-columns:1fr;gap:12px}figure{position:static;max-width:390px;margin:auto}section{padding:18px 16px}}
@@ -51,6 +50,6 @@ html=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="
 <header><div class="w"><h1>집 수리수리 마수리 사용 안내</h1><div>임장 후 휴대폰으로 수리비 어림하기</div><a class="cta" href="../">계산기 열기</a></div></header>
 <main>{body}</main></body></html>'''
 # number badges: data-n with digit
-html=re.sub(r'<span class="no">([①-⑳])</span>',lambda m:f'<span class="no" data-n="{ord(m.group(1))-0x245F}">{m.group(1)}</span>',html)
+html=re.sub(r'<span class="no">([①-⑳])</span>\s*',lambda m:f'<span class="no">{ord(m.group(1))-0x245F}.</span> ',html)
 html=html.replace('<strong>'+'임장을 다녀온 뒤','<b class="lead">임장을 다녀온 뒤',1).replace('계산기입니다.</strong>','계산기입니다.</b>',1)
 open('guide/index.html','w').write(html)

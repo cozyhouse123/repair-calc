@@ -15,10 +15,9 @@ section.intro{background:none;border:0;padding:8px 0}
 figure{margin:0;position:sticky;top:14px}
 img{display:block;width:100%;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);background:#fff}
 .txt>:first-child{margin-top:0}.lead{font-weight:800;font-size:17px}.solo{margin-top:16px}
-strong{background:linear-gradient(transparent 58%,#ffe58a 58%);padding:0 2px;font-weight:700}
-.no{display:inline-flex;align-items:center;justify-content:center;font-size:0;width:22px;height:22px;border-radius:50%;background:var(--red);color:#fff;vertical-align:-4px;margin-right:6px;text-indent:0}
-.no::after{font-size:13px;font-weight:700;content:attr(data-n)}
-ul,ol{padding-left:20px}li{margin:6px 0}.txt>ul{list-style:none;padding-left:0}.txt>ul>li{padding-left:30px;text-indent:-30px}.txt>ul>li>ul{text-indent:0}ul ul{margin:4px 0}ul ul li{margin:2px 0}
+strong{font-weight:700}
+.no{font-weight:700;display:inline-block;min-width:22px;text-indent:0}
+ul,ol{padding-left:20px}li{margin:6px 0}.txt>ul{list-style:none;padding-left:0}.txt>ul>li{padding-left:24px;text-indent:-24px}.txt>ul>li>ul{text-indent:0}ul ul{margin:4px 0}ul ul li{margin:2px 0}
 table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:14px}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:#f1ebe2}td:nth-child(n+2),th:nth-child(n+2){text-align:right}
 a{color:var(--cl)}.cta{display:inline-block;margin-top:14px;background:var(--cl);color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600}
 @media (max-width:760px){.row{grid-template-columns:1fr;gap:12px}figure{position:static;max-width:390px;margin:auto}section{padding:18px 16px}}
@@ -34,80 +33,80 @@ a{color:var(--cl)}.cta{display:inline-block;margin-top:14px;background:var(--cl)
 <p>사진 속 빨간 번호와 글의 번호가 서로 짝입니다.</p></section>
 <section><h2>1. 처음 열면</h2><div class="row"><figure><img src="img/01-start.png" alt="첫 화면" loading="lazy"></figure><div class="txt"><p>맨 위에는 지금 보고 있는 집과 버튼들이 있습니다.</p>
 <ul>
-<li><span class="no" data-n="1">①</span> <strong>집 선택</strong>: 저장한 집 중에서 골라 엽니다.</li>
-<li><span class="no" data-n="2">②</span> <strong>☆ 즐겨찾기</strong>: 누르면 ★로 바뀌고, 집 목록에서 따로 모아 볼 수 있습니다.</li>
-<li><span class="no" data-n="3">③</span> <strong>+ 새 집</strong>: 새로 본 집을 하나 추가합니다.</li>
-<li><span class="no" data-n="4">④</span> <strong>복제</strong>: 같은 단지, 같은 평형의 다른 호수를 볼 때 씁니다. 평면도는 그대로 두고 체크만 비운 채로 복사됩니다.</li>
-<li><span class="no" data-n="5">⑤</span> <strong>삭제</strong>: 지금 집을 지웁니다.</li>
-<li><span class="no" data-n="6">⑥</span> <strong>탭 세 개</strong>: <strong>수리 체크</strong>(계산하는 곳), <strong>집 목록</strong>(저장한 집들), <strong>단가 설정</strong>(수리 금액 바꾸기)입니다.</li>
-<li><span class="no" data-n="7">⑦</span> <strong>가이드</strong>: 지금 보고 있는 이 안내 페이지가 열립니다.</li>
+<li><span class="no">1.</span> <strong>집 선택</strong>: 저장한 집 중에서 골라 엽니다.</li>
+<li><span class="no">2.</span> <strong>☆ 즐겨찾기</strong>: 누르면 ★로 바뀌고, 집 목록에서 따로 모아 볼 수 있습니다.</li>
+<li><span class="no">3.</span> <strong>+ 새 집</strong>: 새로 본 집을 하나 추가합니다.</li>
+<li><span class="no">4.</span> <strong>복제</strong>: 같은 단지, 같은 평형의 다른 호수를 볼 때 씁니다. 평면도는 그대로 두고 체크만 비운 채로 복사됩니다.</li>
+<li><span class="no">5.</span> <strong>삭제</strong>: 지금 집을 지웁니다.</li>
+<li><span class="no">6.</span> <strong>탭 세 개</strong>: <strong>수리 체크</strong>(계산하는 곳), <strong>집 목록</strong>(저장한 집들), <strong>단가 설정</strong>(수리 금액 바꾸기)입니다.</li>
+<li><span class="no">7.</span> <strong>가이드</strong>: 지금 보고 있는 이 안내 페이지가 열립니다.</li>
 </ul></div></div></section>
 <section><h2>2. 단지 찾기</h2><div class="row"><figure><img src="img/02-search.png" alt="단지 검색" loading="lazy"></figure><div class="txt"><ul>
-<li><span class="no" data-n="1">①</span> <strong>단지 검색</strong>: 동네와 단지 이름을 같이 넣으면 찾기 쉽습니다. 예: "강서 한사랑", "야탑 매화". 초성으로도 찾을 수 있습니다. 예: "ㄷㅊ 래미안"</li>
-<li><span class="no" data-n="2">②</span> <strong>차례로 고르기</strong>: 검색 대신 시·도 → 구·시 → 동 → 단지 순서로 골라도 됩니다.</li>
+<li><span class="no">1.</span> <strong>단지 검색</strong>: 동네와 단지 이름을 같이 넣으면 찾기 쉽습니다. 예: "강서 한사랑", "야탑 매화". 초성으로도 찾을 수 있습니다. 예: "ㄷㅊ 래미안"</li>
+<li><span class="no">2.</span> <strong>차례로 고르기</strong>: 검색 대신 시·도 → 구·시 → 동 → 단지 순서로 골라도 됩니다.</li>
 </ul>
 <p>단지 목록은 국토부 공동주택(K-apt) 자료 기준입니다. 서울은 100세대 이상, 인천·경기는 200세대 이상, 그 밖의 지역은 300세대 이상 아파트·주상복합이 들어 있습니다. 임대 전용 단지는 빠져 있습니다.</p></div></div></section>
 <section><h2>3. 평형과 구조 고르기</h2><div class="row"><figure><img src="img/03-structure.png" alt="평형과 구조" loading="lazy"></figure><div class="txt"><ul>
-<li><span class="no" data-n="1">①</span> <strong>평형(전용면적)</strong>: 그 단지에 실제 있는 평형만 나옵니다. 30평 이상이면 30평대, 그보다 작으면 20평대 평면도와 단가로 계산됩니다.</li>
-<li><span class="no" data-n="2">②</span> <strong>구조 버튼</strong>: 평형을 고르면 준공연도와 세대수를 보고 구조를 자동으로 추천합니다. 실제 집과 다르면 버튼으로 바꾸면 됩니다.</li>
+<li><span class="no">1.</span> <strong>평형(전용면적)</strong>: 그 단지에 실제 있는 평형만 나옵니다. 30평 이상이면 30평대, 그보다 작으면 20평대 평면도와 단가로 계산됩니다.</li>
+<li><span class="no">2.</span> <strong>구조 버튼</strong>: 평형을 고르면 준공연도와 세대수를 보고 구조를 자동으로 추천합니다. 실제 집과 다르면 버튼으로 바꾸면 됩니다.</li>
 <li><strong>계단 / 복도</strong>: 계단식인지 복도식인지</li>
 <li><strong>방2 / 방3 / 방4</strong>: 방 개수</li>
 <li><strong>화1 / 화2</strong>: 화장실 개수</li>
 <li><strong>2베이 / 3베이 / 4베이 / 타워형</strong>: 앞쪽(햇빛 드는 쪽)에 방·거실이 몇 칸 있는지</li>
 <li>흐리게 보이는 버튼은 그 조합의 평면도가 없다는 뜻입니다. 누르면 이유가 안내됩니다.</li>
-<li><span class="no" data-n="3">③</span> <strong>평면도 올리기 / 캡처 붙여넣기</strong>: 실제 평면도 사진을 넣는 버튼입니다. (아래 "실제 평면도를 쓰고 싶다면" 참고)</li>
-<li><span class="no" data-n="4">④</span> <strong>동·호수</strong>: 몇 동 몇 호인지 적습니다. 옆 <strong>☆ 즐겨찾기</strong>도 같은 기능입니다.</li>
-<li><span class="no" data-n="5">⑤</span> <strong>매매 / 전세 / 투자금</strong>: 만원 단위로 넣습니다. 예: 매매 75000, 전세 45000, <strong>투자금</strong>(매매 − 전세)은 자동으로 계산됩니다.</li>
+<li><span class="no">3.</span> <strong>평면도 올리기 / 캡처 붙여넣기</strong>: 실제 평면도 사진을 넣는 버튼입니다. (아래 "실제 평면도를 쓰고 싶다면" 참고)</li>
+<li><span class="no">4.</span> <strong>동·호수</strong>: 몇 동 몇 호인지 적습니다. 옆 <strong>☆ 즐겨찾기</strong>도 같은 기능입니다.</li>
+<li><span class="no">5.</span> <strong>매매 / 전세 / 투자금</strong>: 만원 단위로 넣습니다. 예: 매매 75000, 전세 45000, <strong>투자금</strong>(매매 − 전세)은 자동으로 계산됩니다.</li>
 </ul>
 <h3>실제 평면도를 쓰고 싶다면</h3>
-<p>만약 구조가 특이해서 네이버부동산 등에서 실제 평면도를 가져오고 싶다면, 평면도를 캡처한 뒤 <span class="no" data-n="3">③</span> <strong>평면도 올리기</strong>를 눌러 사진에서 고르면 됩니다. 캡처를 복사해 두었다면 <strong>캡처 붙여넣기</strong>로 바로 넣을 수 있습니다.</p>
+<p>만약 구조가 특이해서 네이버부동산 등에서 실제 평면도를 가져오고 싶다면, 평면도를 캡처한 뒤 <span class="no">3.</span> <strong>평면도 올리기</strong>를 눌러 사진에서 고르면 됩니다. 캡처를 복사해 두었다면 <strong>캡처 붙여넣기</strong>로 바로 넣을 수 있습니다.</p>
 <p>올린 뒤에는 방 이름표를 끌어서 실제 방 위치에 맞추면 됩니다. 같은 단지·평형·구조를 다시 고르면 올려 둔 평면도가 자동으로 나옵니다.</p></div></div></section>
 <section><h2>4. 평면도에서 고칠 곳 체크하기 (핵심!)</h2><div class="row"><figure><img src="img/04-plan.png" alt="평면도 체크" loading="lazy"></figure><div class="txt"><p>평면도의 이름표를 누르면 체크됩니다. 체크한 곳은 진한 색으로 바뀝니다.</p>
 <ul>
-<li><span class="no" data-n="1">①</span> <strong>욕실</strong>: 욕실 수리 (1곳당 400만원)</li>
-<li><span class="no" data-n="2">②</span> <strong>주방·식당</strong>: 싱크대 교체</li>
-<li><span class="no" data-n="3">③</span> <strong>현관</strong>: 신발장</li>
-<li><span class="no" data-n="4">④</span> <strong>방·거실</strong>: 발코니 확장 공사</li>
-<li><span class="no" data-n="5">⑤</span> <strong>도배 / 장판 / 마루</strong>: 집 전체 도배·바닥</li>
-<li><span class="no" data-n="6">⑥</span> <strong>← / → / 초기화</strong>: 되돌리기, 다시 실행, 평면도 체크만 한 번에 풀기 (샷시·조명 같은 집 전체 항목은 그대로 남습니다)</li>
-<li><span class="no" data-n="7">⑦</span> <strong>발코니 → ✓ 확장됨</strong>: 발코니 이름표를 누르면 "✓ 확장됨"으로 바뀝니다. 이미 확장된 집이라는 표시이고, 비용은 들지 않습니다.</li>
-<li><span class="no" data-n="8">⑧</span> <strong>시에(시스템 에어컨) 개수</strong>: 4베이·타워형이나 2015년 이후 지어진 단지는 평면도 오른쪽 위에 이 칸이 나옵니다. −/+로 개수를 적으면 요약 이미지에 "★ 시에 2개"처럼 적힙니다. 금액에는 들어가지 않습니다.</li>
+<li><span class="no">1.</span> <strong>욕실</strong>: 욕실 수리 (1곳당 400만원)</li>
+<li><span class="no">2.</span> <strong>주방·식당</strong>: 싱크대 교체</li>
+<li><span class="no">3.</span> <strong>현관</strong>: 신발장</li>
+<li><span class="no">4.</span> <strong>방·거실</strong>: 발코니 확장 공사</li>
+<li><span class="no">5.</span> <strong>도배 / 장판 / 마루</strong>: 집 전체 도배·바닥</li>
+<li><span class="no">6.</span> <strong>← / → / 초기화</strong>: 되돌리기, 다시 실행, 평면도 체크만 한 번에 풀기 (샷시·조명 같은 집 전체 항목은 그대로 남습니다)</li>
+<li><span class="no">7.</span> <strong>발코니 → ✓ 확장됨</strong>: 발코니 이름표를 누르면 "✓ 확장됨"으로 바뀝니다. 이미 확장된 집이라는 표시이고, 비용은 들지 않습니다.</li>
+<li><span class="no">8.</span> <strong>시에(시스템 에어컨) 개수</strong>: 4베이·타워형이나 2015년 이후 지어진 단지는 평면도 오른쪽 위에 이 칸이 나옵니다. −/+로 개수를 적으면 요약 이미지에 "★ 시에 2개"처럼 적힙니다. 금액에는 들어가지 않습니다.</li>
 </ul>
 <p>평면도 아래 <strong>메모</strong> 칸에는 집 상태를 자유롭게 적어 두면 됩니다. 요약 이미지에 같이 들어갑니다.</p></div></div></section>
 <section><h2>5. 집 전체 항목과 "한 번에 고르기"</h2><div class="row"><figure><img src="img/05-presets.png" alt="한 번에 고르기" loading="lazy"></figure><div class="txt"><ul>
-<li><span class="no" data-n="1">①</span> <strong>20평대 / 30평대</strong>: 단가 기준을 바꿉니다. 평형을 고르면 자동으로 맞춰집니다.</li>
-<li><span class="no" data-n="2">②</span> <strong>한 번에 고르기</strong>: 자주 하는 조합을 버튼 하나로 체크합니다. 도배만 / 도배+장판 / 도배+필름 / 도배+장판+필름 / 샷시 빼고 올수리 / 샷시 포함 올수리</li>
-<li><span class="no" data-n="3">③</span> <strong>집 전체 항목</strong>: 샷시, 타일, 조명, 도어(문선), 걸레받이+몰딩, 필름, 페인트를 하나씩 고릅니다.</li>
+<li><span class="no">1.</span> <strong>20평대 / 30평대</strong>: 단가 기준을 바꿉니다. 평형을 고르면 자동으로 맞춰집니다.</li>
+<li><span class="no">2.</span> <strong>한 번에 고르기</strong>: 자주 하는 조합을 버튼 하나로 체크합니다. 도배만 / 도배+장판 / 도배+필름 / 도배+장판+필름 / 샷시 빼고 올수리 / 샷시 포함 올수리</li>
+<li><span class="no">3.</span> <strong>집 전체 항목</strong>: 샷시, 타일, 조명, 도어(문선), 걸레받이+몰딩, 필름, 페인트를 하나씩 고릅니다.</li>
 </ul></div></div><div class="row"><figure><img src="img/06-checked.png" alt="체크한 곳 목록" loading="lazy"></figure><div class="txt"><ul>
-<li><span class="no" data-n="1">①</span> <strong>평면도에서 체크한 곳</strong>: 평면도에서 누른 항목이 금액과 함께 정리됩니다. 여기서 체크를 켜고 꺼도 평면도에 같이 반영됩니다.</li>
+<li><span class="no">1.</span> <strong>평면도에서 체크한 곳</strong>: 평면도에서 누른 항목이 금액과 함께 정리됩니다. 여기서 체크를 켜고 꺼도 평면도에 같이 반영됩니다.</li>
 </ul></div></div></section>
 <section><h2>6. 예상 수리비와 총 투자금</h2><div class="row"><figure><img src="img/07-total.png" alt="합계" loading="lazy"></figure><div class="txt"><ul>
-<li><span class="no" data-n="1">①</span> <strong>예상 수리비</strong>: 체크한 항목을 모두 더한 금액</li>
-<li><span class="no" data-n="2">②</span> <strong>투자금 / 총 투자금</strong>: 매매 − 전세, 그리고 투자금 + 수리비</li>
-<li><span class="no" data-n="3">③</span> <strong>요약 이미지</strong>: 한 장짜리 정리 이미지를 만듭니다 (아래 7번)</li>
-<li><span class="no" data-n="4">④</span> <strong>내역 복사</strong>: 항목과 금액을 글로 복사해서 카톡·메모에 붙여 넣을 수 있습니다</li>
-<li><span class="no" data-n="5">⑤</span> <strong>전체 해제</strong>: 모든 체크를 풉니다 (두 번 눌러야 실행됩니다)</li>
+<li><span class="no">1.</span> <strong>예상 수리비</strong>: 체크한 항목을 모두 더한 금액</li>
+<li><span class="no">2.</span> <strong>투자금 / 총 투자금</strong>: 매매 − 전세, 그리고 투자금 + 수리비</li>
+<li><span class="no">3.</span> <strong>요약 이미지</strong>: 한 장짜리 정리 이미지를 만듭니다 (아래 7번)</li>
+<li><span class="no">4.</span> <strong>내역 복사</strong>: 항목과 금액을 글로 복사해서 카톡·메모에 붙여 넣을 수 있습니다</li>
+<li><span class="no">5.</span> <strong>전체 해제</strong>: 모든 체크를 풉니다 (두 번 눌러야 실행됩니다)</li>
 </ul>
 <p>화면 맨 아래에도 예상 수리비가 항상 떠 있어서, 체크할 때마다 바로 확인할 수 있습니다.</p></div></div></section>
 <section><h2>7. 요약 이미지로 공유하기</h2><div class="row"><figure><img src="img/08-summary.png" alt="요약 이미지" loading="lazy"></figure><div class="txt"><p><strong>요약 이미지</strong>를 누르면 평면도, 메모, 수리 항목, 예상 수리비, 투자금이 한 장에 정리됩니다.<br />
 <strong>공유 · 사진 저장</strong>을 누르면 카톡으로 보내거나 사진첩에 저장할 수 있습니다.</p>
 <p>임장 다녀온 집들을 이 이미지로 모아 두면 나중에 비교하기 좋습니다.</p></div></div></section>
 <section><h2>8. 집 목록</h2><div class="row"><figure><img src="img/09-list.png" alt="집 목록" loading="lazy"></figure><div class="txt"><ul>
-<li><span class="no" data-n="1">①</span> <strong>집 카드</strong>: 지금까지 본 집이 날짜별로 쌓입니다. 체크한 수리 내용, 수리비, 투자금, 총 투자금이 보이고, 누르면 그 집을 다시 엽니다. 오른쪽 위 <strong>삭제</strong>로 지울 수 있습니다.</li>
-<li><span class="no" data-n="2">②</span> <strong>★만 보기</strong>: 즐겨찾기한 집만 모아 봅니다.</li>
-<li><span class="no" data-n="3">③</span> <strong>+ 새 집</strong>: 새 집을 추가합니다.</li>
+<li><span class="no">1.</span> <strong>집 카드</strong>: 지금까지 본 집이 날짜별로 쌓입니다. 체크한 수리 내용, 수리비, 투자금, 총 투자금이 보이고, 누르면 그 집을 다시 엽니다. 오른쪽 위 <strong>삭제</strong>로 지울 수 있습니다.</li>
+<li><span class="no">2.</span> <strong>★만 보기</strong>: 즐겨찾기한 집만 모아 봅니다.</li>
+<li><span class="no">3.</span> <strong>+ 새 집</strong>: 새 집을 추가합니다.</li>
 </ul>
 <p>다른 단지를 고르면 이전 집은 그대로 저장되고 새 집으로 시작됩니다.</p>
 <p>입력한 내용은 자동으로 저장됩니다. 다만 <strong>그 기기, 그 브라우저에만</strong> 저장됩니다.</p></div></div></section>
 <section><h2>9. 다른 기기로 옮기기</h2><div class="row"><figure><img src="img/11-xfer.png" alt="다른 기기로 보내기" loading="lazy"></figure><div class="txt"><p>전날 노트북에서 볼 집들을 정리해 두고, 다음 날 휴대폰으로 보고 싶을 때 씁니다. 집 목록 탭 맨 아래에 있습니다.</p>
 <ul>
-<li><span class="no" data-n="1">①</span> <strong>다른 기기로 보내기</strong>: 집 목록이 파일 하나로 저장됩니다. (휴대폰에서는 바로 공유 창이 뜹니다)</li>
-<li><span class="no" data-n="2">②</span> <strong>가져오기</strong>: 받은 파일을 고르면 집 목록에 합쳐집니다. 이미 있는 집은 더 최근에 고친 내용으로 맞춰집니다.</li>
+<li><span class="no">1.</span> <strong>다른 기기로 보내기</strong>: 집 목록이 파일 하나로 저장됩니다. (휴대폰에서는 바로 공유 창이 뜹니다)</li>
+<li><span class="no">2.</span> <strong>가져오기</strong>: 받은 파일을 고르면 집 목록에 합쳐집니다. 이미 있는 집은 더 최근에 고친 내용으로 맞춰집니다.</li>
 </ul>
-<p>예: 노트북에서 <span class="no" data-n="1">①</span> → 카톡 "나에게 보내기"로 파일 전송 → 휴대폰 카톡에서 파일 저장 → 휴대폰에서 <span class="no" data-n="2">②</span></p></div></div></section>
+<p>예: 노트북에서 <span class="no">1.</span> → 카톡 "나에게 보내기"로 파일 전송 → 휴대폰 카톡에서 파일 저장 → 휴대폰에서 <span class="no">2.</span> </p></div></div></section>
 <section><h2>10. 단가 설정</h2><div class="row"><figure><img src="img/10-prices.png" alt="단가 설정" loading="lazy"></figure><div class="txt"><ul>
-<li><span class="no" data-n="1">①</span> <strong>금액 칸</strong>: 내가 아는 시세와 다르면 숫자를 바꾸면 됩니다. 바꾼 값은 모든 집에 적용됩니다.</li>
-<li><span class="no" data-n="2">②</span> <strong>처음 값으로</strong>: 기본값으로 돌아갑니다.</li>
+<li><span class="no">1.</span> <strong>금액 칸</strong>: 내가 아는 시세와 다르면 숫자를 바꾸면 됩니다. 바꾼 값은 모든 집에 적용됩니다.</li>
+<li><span class="no">2.</span> <strong>처음 값으로</strong>: 기본값으로 돌아갑니다.</li>
 </ul>
 <table>
 <thead>
