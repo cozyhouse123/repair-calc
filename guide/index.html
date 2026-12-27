@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>집 수리수리 마수리 사용 안내</title><link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="stylesheet" href="../fonts/pretendardvariable-dynamic-subset.css">
+<style>
+:root{--ink:#1a1817;--mut:#6b645d;--cl:#990f3d;--line:#e3ddd4;--bg:#f6efe6}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;line-height:1.75;font-size:16px;word-break:keep-all}
+header{background:#cfe9f8;padding:28px 20px 22px}header .w{max-width:720px;margin:auto}
+main{max-width:720px;margin:auto;padding:8px 20px 60px}
+h1{font-size:28px;margin:0 0 6px;line-height:1.3}h2{font-size:21px;margin:40px 0 10px;padding-top:6px;color:var(--cl)}h3{font-size:17px;margin:26px 0 6px}
+img{display:block;max-width:min(100%,390px);margin:14px auto;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.06);background:#fff}
+hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff;border-radius:10px;overflow:hidden}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:#f1ebe2}td:nth-child(n+2),th:nth-child(n+2){text-align:right}
+a{color:var(--cl)}.cta{display:inline-block;margin-top:14px;background:var(--cl);color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600}
+ul,ol{padding-left:22px}li{margin:3px 0}
+</style></head><body>
+<header><div class="w"><h1>집 수리수리 마수리 사용 안내</h1><div>임장 후 휴대폰으로 수리비 어림하기</div><a class="cta" href="../">계산기 열기</a></div></header>
+<main>
+<p>임장을 다녀온 뒤, 본 집의 수리비를 휴대폰으로 빠르게 어림해 보는 계산기예요.
+평면도 위에서 고칠 곳을 톡톡 누르면 수리비가 만원 단위로 바로 나오고, 매매가·전세가를 넣으면 총 투자금까지 한 판에 정리돼요.</p>
+<ul>
+<li>주소: <a href="https://cozyhouse123.github.io/repair-calc/">https://cozyhouse123.github.io/repair-calc/</a></li>
+<li>회원가입이나 로그인 없이 바로 쓸 수 있어요.</li>
+<li>금액은 "대략 이 정도 든다"를 보는 어림값이에요. 실제 견적은 업체마다, 집 상태마다 달라요.</li>
+</ul>
+<hr />
+<h2>1. 처음 열면</h2>
+<p><img alt="첫 화면" src="img/01-start.png" /></p>
+<p>맨 위에는 지금 보고 있는 집 이름과 버튼 세 개가 있어요.</p>
+<ul>
+<li><strong>+ 새 집</strong>: 새로 본 집을 하나 추가해요.</li>
+<li><strong>복제</strong>: 같은 단지, 같은 평형의 다른 호수를 볼 때 써요. 평면도는 그대로 두고 체크만 비운 채로 복사돼요.</li>
+<li><strong>삭제</strong>: 지금 집을 지워요.</li>
+<li>집 이름 옆 <strong>☆</strong> 를 누르면 즐겨찾기가 돼요.</li>
+</ul>
+<p>아래에는 탭이 세 개 있어요. <strong>수리 체크</strong>(계산하는 곳), <strong>집 목록</strong>(저장한 집들), <strong>단가 설정</strong>(금액 바꾸기)이에요.</p>
+<hr />
+<h2>2. 단지 찾기</h2>
+<p><img alt="단지 검색" src="img/02-search.png" /></p>
+<p><strong>단지 검색</strong> 칸에 동네와 단지 이름을 같이 넣으면 찾기 쉬워요.</p>
+<ul>
+<li>예: "강서 한사랑", "야탑 매화"</li>
+<li>초성으로도 찾을 수 있어요. 예: "ㄷㅊ 래미안"</li>
+<li>검색 대신 아래 시·도 → 구·시 → 동 → 단지 순서로 골라도 돼요.</li>
+</ul>
+<p>단지 목록은 국토부 공동주택(K-apt) 자료 기준이에요. 서울은 100세대 이상, 인천·경기는 200세대 이상, 그 밖의 지역은 300세대 이상 아파트·주상복합이 들어 있어요. 임대 전용 단지는 빠져 있어요.</p>
+<hr />
+<h2>3. 평형과 구조 고르기</h2>
+<p><img alt="평형과 구조" src="img/03-structure.png" /></p>
+<p>단지를 고르면 <strong>평형(전용면적)</strong> 을 골라요. 그 단지에 실제 있는 평형만 나와요.</p>
+<p>평형을 고르면 준공연도와 세대수를 보고 <strong>구조를 자동으로 추천</strong>해 줘요.
+예: "1997년 준공 · 244세대 84㎡ → 보통 계단식 · 방3 · 욕실2 · 2베이"</p>
+<p>실제 집과 다르면 버튼으로 바꾸면 돼요.</p>
+<ul>
+<li><strong>계단 / 복도</strong>: 계단식인지 복도식인지</li>
+<li><strong>방2 / 방3 / 방4</strong>: 방 개수</li>
+<li><strong>화1 / 화2</strong>: 화장실 개수</li>
+<li><strong>2베이 / 3베이 / 4베이 / 타워형</strong>: 앞쪽(햇빛 드는 쪽)에 방·거실이 몇 칸 있는지</li>
+</ul>
+<p>흐리게 보이는 버튼은 그 조합의 평면도가 없다는 뜻이에요. 누르면 이유가 안내돼요.</p>
+<p>전용 84㎡처럼 30평 이상이면 30평대 평면도와 단가, 그보다 작으면 20평대로 계산돼요.</p>
+<h3>내 집 평면도를 쓰고 싶다면</h3>
+<p>네이버부동산 등에서 평면도를 캡처해 <strong>평면도 올리기</strong>를 누르고 사진에서 고르세요. 복사해 둔 캡처는 <strong>캡처 붙여넣기</strong>로 넣을 수 있어요.
+올린 뒤에는 방 이름표를 끌어서 실제 방 위치에 맞추면 돼요. 같은 단지·평형·구조로 다시 고르면 올려 둔 평면도가 자동으로 나와요.</p>
+<h3>동·호수, 매매가, 전세가</h3>
+<p>아래에 동·호수와 <strong>매매</strong>, <strong>전세</strong> 금액을 만원 단위로 넣어요. 예: 매매 75000, 전세 45000
+<strong>투자금</strong>(매매 − 전세)은 자동으로 계산돼요.</p>
+<hr />
+<h2>4. 평면도에서 고칠 곳 체크하기 (핵심!)</h2>
+<p><img alt="평면도 체크" src="img/04-plan.png" /></p>
+<p>평면도의 이름표를 누르면 체크돼요. 체크한 곳은 진한 색으로 바뀌어요.</p>
+<ul>
+<li><strong>욕실</strong>: 욕실 수리 (1곳당 400만원)</li>
+<li><strong>주방·식당</strong>: 싱크대 교체</li>
+<li><strong>현관</strong>: 신발장</li>
+<li><strong>방·거실</strong>: 발코니 확장 공사</li>
+<li><strong>가운데 도배 / 장판 / 마루</strong>: 집 전체 도배·바닥</li>
+</ul>
+<p><strong>발코니 이름표</strong>를 누르면 "✓ 확장됨"으로 바뀌어요. 이미 확장된 집이라는 표시이고, 비용은 들지 않아요.</p>
+<p>4베이·타워형이나 2015년 이후 지어진 단지는 평면도 오른쪽 위에 <strong>시에(시스템 에어컨)</strong> 개수 칸이 나와요. 금액엔 안 들어가고, 요약 이미지에 "★ 시에 3개"처럼 적혀요.</p>
+<p>평면도 왼쪽 위 버튼</p>
+<ul>
+<li><strong>← / →</strong>: 되돌리기 / 다시 실행</li>
+<li><strong>초기화</strong>: 평면도 체크만 한 번에 풀어요. 샷시·조명 같은 집 전체 항목은 그대로 남아요.</li>
+</ul>
+<p>평면도 아래 <strong>메모</strong> 칸에는 집 상태를 자유롭게 적어 두세요. 요약 이미지에 같이 들어가요.</p>
+<hr />
+<h2>5. 집 전체 항목과 "한 번에 고르기"</h2>
+<p><img alt="한 번에 고르기" src="img/05-presets.png" /></p>
+<p><strong>한 번에 고르기</strong>는 자주 하는 조합을 버튼 하나로 체크해 줘요.</p>
+<ul>
+<li>도배만 / 도배+장판 / 도배+필름 / 도배+장판+필름</li>
+<li>샷시 빼고 올수리 / 샷시 포함 올수리</li>
+</ul>
+<p><strong>집 전체 항목</strong>에서는 샷시, 타일, 조명, 도어(문선), 걸레받이+몰딩, 필름, 페인트를 하나씩 고를 수 있어요.</p>
+<p>위의 <strong>20평대 / 30평대</strong> 버튼으로 단가 기준을 바꿀 수 있어요. 평형을 고르면 자동으로 맞춰져요.</p>
+<p><img alt="체크한 곳 목록" src="img/06-checked.png" /></p>
+<p><strong>평면도에서 체크한 곳</strong>에는 평면도에서 누른 항목이 금액과 함께 정리돼요. 여기서 체크를 켜고 꺼도 평면도에 같이 반영돼요.</p>
+<hr />
+<h2>6. 예상 수리비와 총 투자금</h2>
+<p><img alt="합계" src="img/07-total.png" /></p>
+<ul>
+<li><strong>예상 수리비</strong>: 체크한 항목을 모두 더한 금액</li>
+<li><strong>투자금</strong>: 매매 − 전세</li>
+<li><strong>총 투자금</strong>: 투자금 + 수리비</li>
+</ul>
+<p>화면 맨 아래에도 예상 수리비가 항상 떠 있어서, 체크할 때마다 바로 확인할 수 있어요.</p>
+<ul>
+<li><strong>요약 이미지</strong>: 한 장짜리 정리 이미지를 만들어요 (아래 7번)</li>
+<li><strong>내역 복사</strong>: 항목과 금액을 글로 복사해서 카톡·메모에 붙여 넣을 수 있어요</li>
+<li><strong>전체 해제</strong>: 모든 체크를 풀어요 (두 번 눌러야 실행돼요)</li>
+</ul>
+<hr />
+<h2>7. 요약 이미지로 공유하기</h2>
+<p><img alt="요약 이미지" src="img/08-summary.png" /></p>
+<p><strong>요약 이미지</strong>를 누르면 평면도, 메모, 수리 항목, 예상 수리비, 투자금이 한 장에 정리돼요.
+<strong>공유 · 사진 저장</strong>을 누르면 카톡으로 보내거나 사진첩에 저장할 수 있어요.</p>
+<p>임장 다녀온 집들을 이 이미지로 모아 두면 나중에 비교하기 좋아요.</p>
+<hr />
+<h2>8. 집 목록</h2>
+<p><img alt="집 목록" src="img/09-list.png" /></p>
+<p><strong>집 목록</strong> 탭에는 지금까지 본 집이 날짜별 카드로 쌓여요. 카드에는 체크한 수리 내용, 수리비, 투자금, 총 투자금이 보여요.</p>
+<ul>
+<li>카드를 누르면 그 집을 다시 열어요.</li>
+<li><strong>☆</strong> 로 즐겨찾기, <strong>★만 보기</strong>로 즐겨찾기한 집만 볼 수 있어요.</li>
+<li>다른 단지를 고르면 이전 집은 그대로 저장되고 새 집으로 시작돼요.</li>
+</ul>
+<p>입력한 내용은 자동으로 저장돼요. 다만 <strong>그 기기, 그 브라우저에만</strong> 저장돼요. 휴대폰과 PC 사이에는 공유되지 않으니, 주로 쓰는 기기 하나에서 쓰는 걸 추천해요.</p>
+<hr />
+<h2>9. 단가 설정</h2>
+<p><img alt="단가 설정" src="img/10-prices.png" /></p>
+<p>기본 단가는 20평대 / 30평대 두 가지로 들어 있어요. 내가 아는 시세와 다르면 숫자를 바꾸면 돼요. 바꾼 값은 모든 집에 적용되고, <strong>처음 값으로</strong>를 누르면 기본값으로 돌아가요.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>20평대</th>
+<th>30평대</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>욕실 수리 (1곳당)</td>
+<td>400</td>
+<td>400</td>
+</tr>
+<tr>
+<td>싱크대</td>
+<td>400</td>
+<td>400</td>
+</tr>
+<tr>
+<td>신발장</td>
+<td>70</td>
+<td>70</td>
+</tr>
+<tr>
+<td>확장 거실 / 방</td>
+<td>180 / 140</td>
+<td>180 / 140</td>
+</tr>
+<tr>
+<td>도배</td>
+<td>180</td>
+<td>230</td>
+</tr>
+<tr>
+<td>장판 (1.8T)</td>
+<td>100</td>
+<td>120</td>
+</tr>
+<tr>
+<td>마루 (강마루)</td>
+<td>250</td>
+<td>350</td>
+</tr>
+<tr>
+<td>샷시</td>
+<td>950</td>
+<td>1,200</td>
+</tr>
+<tr>
+<td>타일 (발코니·현관·주방)</td>
+<td>200</td>
+<td>250</td>
+</tr>
+<tr>
+<td>조명</td>
+<td>100</td>
+<td>100</td>
+</tr>
+<tr>
+<td>도어 (+문선)</td>
+<td>240</td>
+<td>300</td>
+</tr>
+<tr>
+<td>걸레받이+몰딩</td>
+<td>90</td>
+<td>90</td>
+</tr>
+<tr>
+<td>필름</td>
+<td>200</td>
+<td>270</td>
+</tr>
+<tr>
+<td>페인트 (베란다 탄성)</td>
+<td>80</td>
+<td>90</td>
+</tr>
+</tbody>
+</table>
+<p>(단위: 만원. 철거, 전기·설비, 목공 범위에 따라 실제 비용은 달라질 수 있어요.)</p>
+<hr />
+<h2>10. 휴대폰 홈 화면에 추가하기</h2>
+<p>앱처럼 쓰고 싶으면 홈 화면에 추가해 두세요.</p>
+<ul>
+<li><strong>아이폰(사파리)</strong>: 주소를 연 뒤 아래 공유 버튼 → "홈 화면에 추가"</li>
+<li><strong>안드로이드(크롬)</strong>: 주소를 연 뒤 오른쪽 위 ⋮ → "홈 화면에 추가"</li>
+</ul>
+<hr />
+<h2>한 번에 보는 사용 순서</h2>
+<ol>
+<li><strong>+ 새 집</strong> → 단지 검색 → 평형 고르기</li>
+<li>추천된 구조가 맞는지 확인 (다르면 버튼으로 바꾸기)</li>
+<li>매매·전세 입력</li>
+<li>평면도에서 고칠 곳 누르기, 필요하면 "한 번에 고르기"</li>
+<li>메모 남기기</li>
+<li><strong>요약 이미지</strong>로 저장·공유</li>
+</ol></main></body></html>
