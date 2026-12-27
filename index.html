@@ -144,6 +144,7 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--mut)}
 label:has(> .rtAbs){position:relative}.rtAbs{position:absolute;left:0;right:0;top:100%;margin-top:2px;font-size:10.5px;line-height:1.3;word-break:break-all;pointer-events:none}
 .xfer{margin-top:22px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px}.xfer .tools{margin-top:8px}
 .pasteBtn{margin-top:6px;width:100%;justify-content:center;text-align:center;font-weight:400;min-height:32px!important;font-size:12.5px;padding:4px 8px!important;background:transparent;border:1px dashed var(--line);color:var(--mut)}
+.onUp{font-size:10px;font-weight:400;opacity:.7;margin-left:3px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -170,7 +171,7 @@ label:has(> .rtAbs){position:relative}.rtAbs{position:absolute;left:0;right:0;to
     <label class="c3">구·시<select id="sGu"></select></label>
     <label class="c2">동 (법정동)<select id="sDong"></select></label>
     <label class="c4"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block">단지 <small class="muted asof">· 단지 목록 26년 12월 기준</small></span><select id="sApt"></select><small id="aptRt" class="rtName rtAbs"></small></label>
-    <label class="c3">평형 (전용)<select id="sArea"></select><span id="areaSrc" style="font-size:12px"></span></label><div class="c3 upW"><span class="upCap" aria-hidden="true">평면도</span><label class="btn">평면도 올리기<input type="file" id="file" accept="image/*" hidden></label><button type="button" id="pasteBtn" class="pasteBtn">캡처 붙여넣기</button></div>
+    <label class="c3">평형 (전용)<select id="sArea"></select><span id="areaSrc" style="font-size:12px"></span></label><div class="c3 upW"><span class="upCap" aria-hidden="true">평면도</span><label class="btn">평면도 올리기<small class="onUp">(on update)</small><input type="file" id="file" accept="image/*" hidden></label><button type="button" id="pasteBtn" class="pasteBtn">캡처 붙여넣기<small class="onUp">(on update)</small></button></div>
     <select id="sPy" hidden aria-hidden="true" tabindex="-1"></select>
     <div class="wide pick"><div class="prow"><span class="plbl">구조</span><span id="fHall" class="seg"></span><span id="fRoom" class="seg"></span><span id="fBath" class="seg"></span></div><div class="prow"><span id="fBay" class="seg"></span></div><div id="fNote" class="muted"></div></div>
       <label class="wide" hidden>평면도 직접 고르기<select id="tplSel" aria-label="평면도 선택"></select></label>
