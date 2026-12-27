@@ -43,7 +43,8 @@ strong{font-weight:700}
 ul,ol{padding-left:20px}li{margin:12px 0}.txt>ul{list-style:none;padding-left:0}.txt>ul>li{padding-left:24px;text-indent:-24px}.txt>ul>li>ul{text-indent:0}ul ul{margin:4px 0}ul ul li{margin:6px 0}
 table{border-collapse:collapse;width:100%;font-size:14.5px;margin-top:14px}th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:#f1ebe2}td:nth-child(n+2),th:nth-child(n+2){text-align:right}
 a{color:var(--cl)}.cta{display:inline-block;margin-top:14px;background:var(--cl);color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600}
-@media (max-width:760px){.row{grid-template-columns:1fr;gap:12px}figure{position:static;max-width:390px;margin:auto}section{padding:18px 16px}}
+h2,h3,p,li{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:760px){.row,.row.big{grid-template-columns:1fr;gap:12px}figure{position:static;width:100%;max-width:390px;margin:auto}section{padding:18px 16px}}
 '''
 html=f'''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>집 수리수리 마수리 사용 안내</title><link rel="icon" type="image/png" href="../icon-192.png">
